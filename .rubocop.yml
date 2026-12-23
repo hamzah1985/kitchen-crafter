@@ -1,0 +1,95 @@
+# RuboCop configuration for Kitchen Cabinet Studio (SketchUp extension).
+#
+# Tuned for a SketchUp Ruby plugin: geometry code uses short coordinate
+# names (x/y/z/w/d/h), builder methods that emit 3-D meshes are long and
+# branchy by nature, and the shipped code must remain parseable by SketchUp
+# 2017's Ruby 2.2.
+plugins:
+  - rubocop-sketchup
+
+AllCops:
+  TargetRubyVersion: 2.2
+  NewCops: disable
+  SketchUp:
+    SourcePath: .
+    TargetSketchUpVersion: 2017
+  Exclude:
+    - 'dist/**/*'        # packaged release archives (.rbz/.zip)
+    # Local safety snapshots and OneDrive conflict copies are not release
+    # source. Keeping them out of SourcePath also prevents their test classes
+    # from poisoning SketchupRequirements/ExtensionNamespace's project scan.
+    - 'backups/**/*'
+    - 'outputs/**/*'
+    - 'tmp/**/*'
+    - 'mockups/**/*'
+    - 'node_modules/**/*'
+    - '**/KitchenCrafterData/**/*'
+    - '**/*-HamzahPC*'
+    - '**/*.bak'
+    - '**/*.bak_bugfix*'
+    - '**/_kc_viewer*_snapshot*'
+    - '**/_pre_K_backup_*'
+    # Minitest files are not shipped code. The one inside the support folder is
+    # pruned from the .rbz by build_rbz.sh; the rest never enter a package at
+    # all. Reviewing them produces only false positives against the
+    # SketchupRequirements cops (own top-level test class, $LOAD_PATH edits),
+    # which is exactly what the review skill says to exclude.
+    - 'test/**/*'
+    - 'kitchen_crafter/test/**/*'
+    # Build tooling, not shipped code — the review skill's exclusion list
+    # names scripts/ and build tools for the same reason.
+    - 'scripts/**/*'
+    - 'obfuscate.rb'
+
+# Local backup directories share the extension source root, so they make the
+# single-support-directory packaging check inapplicable to this checkout.
+SketchupRequirements/FileStructure:
+  Enabled: false
+
+# Geometry/builder code legitimately uses 1-letter coordinate names
+# (x, y, z, w, d, h). Don't force verbose names that hurt readability.
+Naming/MethodParameterName:
+  MinNameLength: 1
+
+# SketchUp observer callbacks (onSelectionBulkChange, onSelectionCleared,
+# etc.) are API-defined names — SketchUp only calls them if they stay
+# camelCase, so they can't be renamed to snake_case.
+Naming/MethodName:
+  AllowedPatterns:
+    - '\Aon[A-Z]'
+    - '\AexpectsStartupModelNotifications\z'
+
+# Builder methods that emit geometry are naturally long and branchy.
+# These are complexity *warnings*, not bugs — silencing them avoids risky
+# refactors of code that can only be verified by reloading inside SketchUp.
+Metrics:
+  Enabled: false
+
+# A small plugin doesn't need a doc comment on every class/module.
+Style/Documentation:
+  Enabled: false
+
+# The frozen-string magic comment is optional here; skip the churn.
+Style/FrozenStringLiteralComment:
+  Enabled: false
+
+# Preserve the author's deliberate column alignment (aligned `=` and
+# trailing comments) instead of collapsing it to single spaces.
+Layout/ExtraSpacing:
+  AllowForAlignment: true
+  AllowBeforeTrailingComments: true
+
+# Sources are edited on Windows; don't fail the run on CRLF vs LF.
+Layout/EndOfLine:
+  Enabled: false
+
+# The thumbnail generator deliberately operates on the model ROOT: it hides every
+# top-level entity and snapshots each cabinet against an empty scene. Using the
+# active edit context (active_entities) would be wrong if a group/component were
+# open when it runs, so this dev tool is exempt from the active_entities suggestion.
+SketchupSuggestions/ModelEntities:
+  Exclude:
+    - 'kitchen_crafter/thumbnailer.rb'
+    # Smart cutouts reconcile placed root-level product instances even if the
+    # user happens to have another group open for editing.
+    - 'kitchen_crafter/smart_cutouts.rb'
