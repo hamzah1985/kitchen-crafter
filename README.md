@@ -6,7 +6,11 @@ Design a kitchen one cabinet at a time, draw a run, or start from a kitchen set.
 
 ## Get started
 
-Install **Kitchen Crafter** for free from SketchUp’s Extension Warehouse. Restart SketchUp and choose **Extensions → Kitchen Crafter → Open Kitchen Crafter**. Try placing a base cabinet from the catalog, or open **Sets** to draw a complete layout.
+1. [Download Kitchen Crafter from GitHub](https://github.com/hamzah1985/kitchen-crafter/archive/refs/heads/main.zip) and extract the ZIP.
+2. Close SketchUp. Inside the extracted folder, copy **both** `kitchen_crafter.rb` and the entire `kitchen_crafter/` folder into your SketchUp **Plugins** directory. Keep them side by side.
+3. Restart SketchUp and choose **Extensions → Kitchen Crafter → Open Kitchen Crafter**.
+
+The GitHub ZIP contains the source. Use the manual installation steps above.
 
 OpenCutList is optional. Kitchen Crafter classifies panels, edge bands and hardware. Configure stock thicknesses, sheet sizes, grain and edge widths in OpenCutList before preparing a cutting plan.
 
