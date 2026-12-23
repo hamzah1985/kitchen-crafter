@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="120 100 784 784">
+  <!-- Kitchen Crafter — Resize (stretch) tool. Matches logo.svg: cream
+       rounded tile, charcoal strokes, gold accent bar. -->
+  <rect x="120" y="100" width="784" height="784" rx="105" fill="#eee7dc"/>
+
+  <!-- Cabinet body: carcass box with a centre door split and a plinth line -->
+  <g fill="none" stroke="#222222" stroke-linecap="round" stroke-linejoin="round" stroke-width="44">
+    <rect x="300" y="240" width="424" height="420" rx="14"/>
+    <path d="M512 240 L512 660"/>
+  </g>
+  <!-- Door pulls (J-pull hint) -->
+  <g fill="#222222">
+    <rect x="330" y="268" width="120" height="26" rx="13"/>
+    <rect x="574" y="268" width="120" height="26" rx="13"/>
+  </g>
+  <!-- Plinth: stays put — drawn solid under the box -->
+  <rect x="330" y="700" width="364" height="44" rx="12" fill="#222222"/>
+
+  <!-- Gold stretch arrow: pulls the cabinet wider -->
+  <g stroke="#bda25a" stroke-width="46" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M250 480 L774 480"/>
+    <path d="M320 410 L250 480 L320 550"/>
+    <path d="M704 410 L774 480 L704 550"/>
+  </g>
+</svg>

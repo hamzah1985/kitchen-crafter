@@ -1,0 +1,10 @@
+KitchenCrafterData/
+user_presets.json
+backups/
+*.bak*
+dist/
+node_modules/
+*.skp
+*.skb
+*.rbz
+.env

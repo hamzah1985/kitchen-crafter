@@ -1,0 +1,50 @@
+/* Workflow guidance shares the dialog's light/dark theme tokens. */
+.kitchen-start {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  margin: 16px 22px 0;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--r-xl);
+  background: var(--surface);
+}
+.kitchen-start h2 { margin: 0 0 4px; font-size: 15px; font-weight: 600; }
+.kitchen-start p { margin: 0 16px 10px 0; color: var(--ink-soft); font-size: 13px; line-height: 1.45; }
+#app-column[data-workflow="custom"] #kitchenStart,
+#app-column[data-workflow="island"] #kitchenStart,
+#app-column[data-workflow="auto"] #kitchenStart { display: none; }
+.model-preferences { flex: 0 0 auto; padding-bottom: 0; }
+.model-preferences > summary {
+  padding: 10px 0;
+  cursor: pointer;
+  color: var(--ink-soft);
+  font-size: 13px;
+  font-weight: 600;
+}
+.model-preferences[open] > summary { margin-bottom: 10px; }
+.kitchen-steps {
+  display: flex;
+  flex-wrap: wrap;
+  list-style: none;
+  margin: 18px 0 0;
+  padding: 0;
+}
+.kitchen-steps li {
+  flex: 1 1 160px;
+  padding: 10px 12px;
+  margin: 0 8px 8px 0;
+  border-left: 2px solid var(--line-ctl);
+  background: var(--surface);
+}
+.kitchen-steps strong { display: block; font-size: 13px; line-height: 1.4; }
+.kitchen-steps span { display: block; margin-top: 5px; color: var(--ink-soft); font-size: 12px; line-height: 1.45; }
+.finish-apply-summary { margin: 0; max-width: 540px; color: var(--ink-soft); font-size: 12px; line-height: 1.5; }
+.native-line-source { flex-wrap: wrap; }
+.native-line-source-copy { flex: 1 1 260px; }
+.native-line-actions { max-width: 100%; justify-content: flex-start; }
+#finishUpdate[hidden] { display: none; }
+@media (max-width: 760px) {
+  .kitchen-start { margin-left: 16px; margin-right: 16px; }
+}

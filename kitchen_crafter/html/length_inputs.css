@@ -1,0 +1,6 @@
+.kcs-native-length { min-width: 0; font-variant-numeric: tabular-nums; }
+.kcs-native-length + .project-unit,
+.kcs-native-length + .u,
+.kcs-native-length + .row-unit { display: none !important; }
+.kcs-native-length[aria-invalid="true"] { outline: 1px solid var(--danger, #b33e32); }
+body.kc-compact-ui .number-unit input.kcs-native-length { padding-right: 8px !important; }

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="120 100 784 784">
+  <!-- Kitchen Crafter dialog logo.
+
+       TRANSPARENT: no background tile. The header supplies its own surface, and
+       a baked-in cream rounded rect showed as a card behind the monogram.
+
+       The three left "cuts" used to be cream rectangles painted over the K,
+       which only works on a cream tile. They are now a mask, so they punch
+       through the stroke and stay correct on any background. -->
+  <defs>
+    <mask id="kc-logo-cuts" maskUnits="userSpaceOnUse" x="120" y="100" width="784" height="784">
+      <rect x="120" y="100" width="784" height="784" fill="#ffffff"/>
+      <rect x="334" y="270" width="44" height="80" rx="8" fill="#000000"/>
+      <rect x="334" y="455" width="44" height="56" rx="8" fill="#000000"/>
+      <rect x="334" y="555" width="44" height="56" rx="8" fill="#000000"/>
+    </mask>
+  </defs>
+
+  <!-- Monogram K (cuts punched out) -->
+  <g mask="url(#kc-logo-cuts)" fill="none" stroke="#222222" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M380 230 L380 760" stroke-width="48"/>
+    <path d="M380 505 L690 230" stroke-width="48"/>
+    <path d="M380 505 L690 760" stroke-width="48"/>
+  </g>
+
+  <!-- Centre node and gold bar sit on top, unmasked (as before) -->
+  <circle cx="380" cy="505" r="22" fill="#222222"/>
+  <rect x="260" y="585" width="504" height="32" rx="16" fill="#bda25a" opacity="0.88"/>
+</svg>

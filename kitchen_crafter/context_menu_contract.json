@@ -1,0 +1,1804 @@
+{
+  "schema_id": "kcs.cabinet_context_menu",
+  "version": 1,
+  "labels": {
+    "cabinet_settings": "Cabinet settings",
+    "cabinet_and_appliance": "Cabinet & appliance",
+    "cabinet_front": "Change front",
+    "interior_storage": "Interior storage",
+    "interior_shelves": "Interior shelves",
+    "hinge_side": "Hinge side",
+    "door_layout": "Door layout",
+    "open_close": "Open / close",
+    "appliances_services": "Appliances & services",
+    "worktop_services": "Worktop & services",
+    "worktop_appliances": "Appliances",
+    "sinks": "Sinks",
+    "cooktops": "Cooktops",
+    "oven_appliance": "Oven appliance",
+    "cabinet_replacements": "Cabinet replacements",
+    "wall_hoods": "Wall hoods",
+    "finish_panel": "Materials & hardware…",
+    "notes_panel": "Cabinet notes…",
+    "open_cabinet": "Open cabinet",
+    "close_cabinet": "Close cabinet",
+    "open_all_cabinets": "Open all cabinets",
+    "close_all_cabinets": "Close all cabinets",
+    "worktop": "Worktop",
+    "upstand": "Backsplash / upstand",
+    "continuous_worktop": "Continuous worktop across seams",
+    "more_drawer_counts": "More drawer counts",
+    "custom_front_layout": "Custom layout…",
+    "organize": "Manage cabinet"
+  },
+  "cabinet_fronts": [
+    {
+      "id": "front.door",
+      "front": "door",
+      "label": "Door",
+      "levels": [
+        "base",
+        "wall",
+        "tall"
+      ]
+    },
+    {
+      "id": "front.glass_door",
+      "front": "glass_door",
+      "label": "Glass door",
+      "levels": [
+        "base",
+        "wall",
+        "tall"
+      ]
+    },
+    {
+      "id": "front.open_shelf",
+      "front": "open_shelf",
+      "label": "Open shelf",
+      "levels": [
+        "wall"
+      ]
+    },
+    {
+      "id": "front.drawers",
+      "front": "drawers",
+      "label": "Drawers",
+      "levels": [
+        "base"
+      ],
+      "numbered": true
+    }
+  ],
+  "drawer_counts": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "shelf_counts": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "hinge_sides": [
+    {
+      "id": "hinge.left",
+      "value": "left",
+      "label": "Left hinge"
+    },
+    {
+      "id": "hinge.right",
+      "value": "right",
+      "label": "Right hinge"
+    }
+  ],
+  "door_layouts": [
+    {
+      "id": "doors.auto",
+      "value": "auto",
+      "label": "Automatic door count"
+    },
+    {
+      "id": "doors.single",
+      "value": "single",
+      "label": "Single door"
+    },
+    {
+      "id": "doors.double",
+      "value": "double",
+      "label": "Double doors"
+    }
+  ],
+  "sinks": [
+    {
+      "id": "sink.apron_ceramic",
+      "model": "apron_ceramic",
+      "label": "Apron ceramic sink",
+      "toggle": true,
+      "requirements": {
+        "levels": [
+          "base"
+        ],
+        "kinds": [
+          "storage",
+          "sink"
+        ],
+        "fronts": [
+          "door",
+          "drawers",
+          "custom"
+        ],
+        "min_width_mm": 600,
+        "min_depth_mm": 570
+      },
+      "activate": {
+        "level": "base",
+        "kind": "sink"
+      },
+      "model_reference": {
+        "field": "fixture_model",
+        "source": "module_override"
+      },
+      "forces": {
+        "countertop": true
+      },
+      "clears": [
+        "cooktop_model",
+        "hood_model",
+        "waste_model",
+        "occupies_levels"
+      ],
+      "deactivate": {
+        "kind": "storage"
+      },
+      "deactivate_clears": [
+        "fixture_model",
+        "waste_model"
+      ]
+    },
+    {
+      "id": "sink.quartz_double_760",
+      "model": "quartz_double_760",
+      "label": "Double quartz sink",
+      "toggle": true,
+      "requirements": {
+        "levels": [
+          "base"
+        ],
+        "kinds": [
+          "storage",
+          "sink"
+        ],
+        "fronts": [
+          "door",
+          "drawers",
+          "custom"
+        ],
+        "min_width_mm": 800,
+        "min_depth_mm": 570
+      },
+      "activate": {
+        "level": "base",
+        "kind": "sink"
+      },
+      "model_reference": {
+        "field": "fixture_model",
+        "source": "module_override"
+      },
+      "forces": {
+        "countertop": true
+      },
+      "clears": [
+        "cooktop_model",
+        "hood_model",
+        "waste_model",
+        "occupies_levels"
+      ],
+      "deactivate": {
+        "kind": "storage"
+      },
+      "deactivate_clears": [
+        "fixture_model",
+        "waste_model"
+      ]
+    }
+  ],
+  "cooktops": [
+    {
+      "id": "cooktop.generic_gas_hob_600",
+      "model": "generic_gas_hob_600",
+      "label": "600 mm three-burner gas hob",
+      "toggle": true,
+      "requirements": {
+        "levels": [
+          "base"
+        ],
+        "kinds": [
+          "storage",
+          "oven",
+          "sink"
+        ],
+        "fronts": [
+          "door",
+          "drawers",
+          "custom",
+          "oven_housing"
+        ],
+        "required_width_mm": 600,
+        "width_tolerance_mm": 0.5,
+        "min_depth_mm": 570
+      },
+      "model_reference": {
+        "field": "cooktop_model"
+      },
+      "forces": {
+        "countertop": true
+      },
+      "clears": [
+        "sink",
+        "fixture_model",
+        "waste_model"
+      ],
+      "deactivate_clears": [
+        "cooktop_model"
+      ]
+    },
+    {
+      "id": "cooktop.generic_gas_hob_780",
+      "model": "generic_gas_hob_780",
+      "label": "780 mm three-burner gas hob",
+      "toggle": true,
+      "requirements": {
+        "levels": [
+          "base"
+        ],
+        "kinds": [
+          "storage",
+          "oven",
+          "sink"
+        ],
+        "fronts": [
+          "door",
+          "drawers",
+          "custom",
+          "oven_housing"
+        ],
+        "required_width_mm": 800,
+        "width_tolerance_mm": 0.5,
+        "min_depth_mm": 570
+      },
+      "model_reference": {
+        "field": "cooktop_model"
+      },
+      "forces": {
+        "countertop": true
+      },
+      "clears": [
+        "sink",
+        "fixture_model",
+        "waste_model"
+      ],
+      "deactivate_clears": [
+        "cooktop_model"
+      ]
+    },
+    {
+      "id": "cooktop.generic_hob_600",
+      "model": "generic_hob_600",
+      "label": "600 mm four-zone cooktop",
+      "toggle": true,
+      "requirements": {
+        "levels": [
+          "base"
+        ],
+        "kinds": [
+          "storage",
+          "oven",
+          "sink"
+        ],
+        "fronts": [
+          "door",
+          "drawers",
+          "custom",
+          "oven_housing"
+        ],
+        "min_width_mm": 600
+      },
+      "model_reference": {
+        "field": "cooktop_model"
+      },
+      "forces": {
+        "countertop": true
+      },
+      "clears": [
+        "sink",
+        "fixture_model",
+        "waste_model"
+      ],
+      "deactivate_clears": [
+        "cooktop_model"
+      ]
+    },
+    {
+      "id": "cooktop.generic_hob_400",
+      "model": "generic_hob_400",
+      "label": "400 mm two-zone cooktop",
+      "toggle": true,
+      "requirements": {
+        "levels": [
+          "base"
+        ],
+        "kinds": [
+          "storage",
+          "oven",
+          "sink"
+        ],
+        "fronts": [
+          "door",
+          "drawers",
+          "custom",
+          "oven_housing"
+        ],
+        "min_width_mm": 400
+      },
+      "model_reference": {
+        "field": "cooktop_model"
+      },
+      "forces": {
+        "countertop": true
+      },
+      "clears": [
+        "sink",
+        "fixture_model",
+        "waste_model"
+      ],
+      "deactivate_clears": [
+        "cooktop_model"
+      ]
+    }
+  ],
+  "ovens": [
+    {
+      "id": "oven.generic_oven_600",
+      "model": "generic_oven_600",
+      "label": "Standard built-in oven",
+      "toggle": false,
+      "requirements": {
+        "levels": [
+          "base",
+          "tall"
+        ],
+        "kinds": [
+          "oven"
+        ],
+        "fronts": [
+          "oven_housing"
+        ],
+        "min_width_mm": 600,
+        "min_height_mm": 880,
+        "min_depth_mm": 570
+      },
+      "model_reference": {
+        "field": "appliance_model",
+        "source": "module_override"
+      }
+    },
+    {
+      "id": "oven.built_in_combi_microwave_595",
+      "model": "built_in_combi_microwave_595",
+      "label": "Built-In 44 L combi microwave",
+      "toggle": false,
+      "requirements": {
+        "levels": [
+          "base",
+          "tall"
+        ],
+        "kinds": [
+          "oven"
+        ],
+        "fronts": [
+          "oven_housing"
+        ],
+        "required_width_mm": 600,
+        "width_tolerance_mm": 0.5,
+        "min_height_mm": 880,
+        "min_depth_mm": 569
+      },
+      "model_reference": {
+        "field": "appliance_model",
+        "source": "module_override"
+      }
+    }
+  ],
+  "base_replacements": [
+    {
+      "id": "replacement.oven",
+      "front": "oven_housing",
+      "label": "Built-in oven base",
+      "mode": "front",
+      "toggle": true,
+      "restore": "host_snapshot",
+      "requirements": {
+        "levels": [
+          "base"
+        ],
+        "kinds": [
+          "storage",
+          "sink",
+          "oven",
+          "dishwasher",
+          "waste"
+        ],
+        "required_width_mm": 600,
+        "width_tolerance_mm": 0.5,
+        "min_height_mm": 880,
+        "min_depth_mm": 570
+      },
+      "clears": [
+        "sink",
+        "fixture_model",
+        "cooktop_model",
+        "hood_model",
+        "waste_model",
+        "appliance_model",
+        "rows",
+        "occupies_levels",
+        "mirrors_base_module_id",
+        "open"
+      ],
+      "activate": {
+        "category": "Base",
+        "level": "base",
+        "kind": "oven",
+        "front": "oven_housing",
+        "drawers": 1,
+        "shelves": 0
+      },
+      "references": {
+        "appliance_model": {
+          "id": "generic_oven_600",
+          "source": "module_override"
+        }
+      }
+    },
+    {
+      "id": "replacement.dishwasher",
+      "front": "built_in_dishwasher_598",
+      "label": "Integrated dishwasher",
+      "mode": "front",
+      "toggle": true,
+      "restore": "host_snapshot",
+      "requirements": {
+        "levels": [
+          "base"
+        ],
+        "kinds": [
+          "storage",
+          "sink",
+          "oven",
+          "dishwasher",
+          "waste"
+        ],
+        "required_width_mm": 600,
+        "width_tolerance_mm": 0.5,
+        "min_height_mm": 820,
+        "min_depth_mm": 599
+      },
+      "clears": [
+        "sink",
+        "countertop",
+        "upstand",
+        "fixture_model",
+        "cooktop_model",
+        "hood_model",
+        "waste_model",
+        "appliance_model",
+        "rows",
+        "occupies_levels",
+        "mirrors_base_module_id",
+        "hinge",
+        "doors",
+        "open"
+      ],
+      "activate": {
+        "category": "Base",
+        "level": "base",
+        "kind": "dishwasher",
+        "front": "built_in_dishwasher_598",
+        "drawers": 0,
+        "shelves": 0
+      },
+      "references": {
+        "appliance_model": {
+          "id": "generic_dishwasher_598"
+        }
+      }
+    },
+    {
+      "id": "replacement.bar_fridge",
+      "front": "under_counter_fridge",
+      "label": "Built-in bar fridge",
+      "mode": "front",
+      "toggle": true,
+      "operable": true,
+      "hinge_reversible": true,
+      "restore": "host_snapshot",
+      "requirements": {
+        "levels": [
+          "base"
+        ],
+        "kinds": [
+          "storage",
+          "sink",
+          "oven",
+          "dishwasher",
+          "waste",
+          "refrigeration"
+        ],
+        "required_width_mm": 600,
+        "width_tolerance_mm": 0.5,
+        "min_height_mm": 820,
+        "min_depth_mm": 599
+      },
+      "clears": [
+        "sink",
+        "fixture_model",
+        "cooktop_model",
+        "hood_model",
+        "waste_model",
+        "appliance_model",
+        "rows",
+        "occupies_levels",
+        "mirrors_base_module_id",
+        "finishing_parts",
+        "doors",
+        "open"
+      ],
+      "activate": {
+        "category": "Base",
+        "level": "base",
+        "kind": "refrigeration",
+        "front": "under_counter_fridge",
+        "drawers": 0,
+        "shelves": 0
+      }
+    },
+    {
+      "id": "replacement.waste_40l",
+      "front": "pullout_waste_sorting_600",
+      "label": "40 L pull-out waste sorter",
+      "mode": "front",
+      "toggle": true,
+      "restore": "host_snapshot",
+      "requirements": {
+        "levels": [
+          "base"
+        ],
+        "kinds": [
+          "storage",
+          "sink",
+          "oven",
+          "dishwasher",
+          "waste"
+        ],
+        "required_width_mm": 600,
+        "width_tolerance_mm": 0.5,
+        "min_height_mm": 650,
+        "min_depth_mm": 597,
+        "min_internal_width_mm": 549
+      },
+      "clears": [
+        "sink",
+        "countertop",
+        "upstand",
+        "fixture_model",
+        "cooktop_model",
+        "hood_model",
+        "waste_model",
+        "appliance_model",
+        "rows",
+        "occupies_levels",
+        "mirrors_base_module_id",
+        "hinge",
+        "doors",
+        "open"
+      ],
+      "activate": {
+        "category": "Base",
+        "level": "base",
+        "kind": "waste",
+        "front": "pullout_waste_sorting_600",
+        "drawers": 2,
+        "shelves": 0
+      },
+      "references": {
+        "waste_model": {
+          "id": "generic_waste_sorting_40l"
+        }
+      }
+    },
+    {
+      "id": "replacement.under_sink_waste",
+      "front": "under_sink_waste_sorting_600",
+      "label": "Under-sink waste sorter",
+      "mode": "front",
+      "toggle": true,
+      "restore": "host_snapshot",
+      "requirements": {
+        "levels": [
+          "base"
+        ],
+        "kinds": [
+          "storage",
+          "sink",
+          "oven",
+          "dishwasher",
+          "waste"
+        ],
+        "required_width_mm": 600,
+        "width_tolerance_mm": 0.5,
+        "min_height_mm": 710,
+        "min_depth_mm": 597
+      },
+      "clears": [
+        "countertop",
+        "upstand",
+        "fixture_model",
+        "cooktop_model",
+        "hood_model",
+        "waste_model",
+        "appliance_model",
+        "rows",
+        "occupies_levels",
+        "mirrors_base_module_id",
+        "hinge",
+        "doors",
+        "open"
+      ],
+      "activate": {
+        "category": "Base",
+        "level": "base",
+        "kind": "sink",
+        "front": "under_sink_waste_sorting_600",
+        "drawers": 1,
+        "shelves": 0
+      },
+      "references": {
+        "fixture_model": {
+          "id": "apron_ceramic",
+          "source": "module_override"
+        },
+        "waste_model": {
+          "id": "generic_under_sink_waste_20l"
+        }
+      }
+    },
+    {
+      "id": "replacement.washing_machine",
+      "front": "freestanding_washing_machine_600",
+      "label": "10 kg washing machine",
+      "mode": "fixed",
+      "toggle": true,
+      "restore": "host_snapshot",
+      "requirements": {
+        "levels": [
+          "base"
+        ],
+        "kinds": [
+          "storage",
+          "sink",
+          "oven",
+          "dishwasher",
+          "waste"
+        ],
+        "required_width_mm": 600,
+        "width_tolerance_mm": 0.5
+      },
+      "clears": [
+        "sink",
+        "countertop",
+        "upstand",
+        "fixture_model",
+        "cooktop_model",
+        "hood_model",
+        "waste_model",
+        "appliance_model",
+        "rows",
+        "occupies_levels",
+        "mirrors_base_module_id",
+        "finishing_parts",
+        "hinge",
+        "doors",
+        "open",
+        "__kcs_hood_restore",
+        "__kcs_sink_stove_restore"
+      ],
+      "activate": {
+        "category": "Accessories",
+        "level": "base",
+        "kind": "laundry",
+        "front": "freestanding_washing_machine_600",
+        "width_mm": 600,
+        "height_mm": 850,
+        "depth_mm": 659,
+        "drawers": 0,
+        "shelves": 0
+      }
+    },
+    {
+      "id": "replacement.cooker",
+      "front": "freestanding_cooker_600",
+      "label": "Freestanding cooker",
+      "mode": "fixed",
+      "toggle": true,
+      "restore": "host_snapshot",
+      "requirements": {
+        "levels": [
+          "base"
+        ],
+        "kinds": [
+          "storage",
+          "sink",
+          "oven",
+          "dishwasher",
+          "waste"
+        ],
+        "required_width_mm": 600,
+        "width_tolerance_mm": 0.5
+      },
+      "clears": [
+        "sink",
+        "countertop",
+        "upstand",
+        "fixture_model",
+        "cooktop_model",
+        "hood_model",
+        "waste_model",
+        "appliance_model",
+        "rows",
+        "occupies_levels",
+        "mirrors_base_module_id",
+        "finishing_parts",
+        "hinge",
+        "doors",
+        "open",
+        "__kcs_hood_restore",
+        "__kcs_sink_stove_restore"
+      ],
+      "activate": {
+        "category": "Accessories",
+        "level": "base",
+        "kind": "oven",
+        "front": "freestanding_cooker_600",
+        "width_mm": 600,
+        "height_mm": 900,
+        "depth_mm": 600,
+        "drawers": 0,
+        "shelves": 0
+      }
+    }
+  ],
+  "wall_hoods": [
+    {
+      "id": "hood.integrated",
+      "model": "generic_hood_wall_low",
+      "label": "Integrated hood",
+      "mode": "attachment",
+      "toggle": true,
+      "requirements": {
+        "levels": [
+          "wall"
+        ],
+        "kinds": [
+          "storage",
+          "pantry",
+          "open_shelf",
+          "wine"
+        ],
+        "required_width_mm": 600,
+        "width_tolerance_mm": 0.5,
+        "min_height_mm": 260,
+        "min_depth_mm": 389
+      },
+      "model_reference": {
+        "field": "hood_model"
+      },
+      "deactivate_clears": [
+        "hood_model"
+      ]
+    },
+    {
+      "id": "hood.exterior",
+      "front": "wall_mounted_hood_598",
+      "label": "598 mm exterior hood",
+      "mode": "fixed",
+      "toggle": true,
+      "restore": "host_snapshot",
+      "requirements": {
+        "levels": [
+          "wall"
+        ],
+        "kinds": [
+          "storage",
+          "pantry",
+          "open_shelf",
+          "wine"
+        ],
+        "excluded_fronts": [
+          "open"
+        ],
+        "required_width_mm": 600,
+        "width_tolerance_mm": 0.5
+      },
+      "clears": [
+        "sink",
+        "countertop",
+        "upstand",
+        "fixture_model",
+        "cooktop_model",
+        "hood_model",
+        "waste_model",
+        "appliance_model",
+        "rows",
+        "occupies_levels",
+        "mirrors_base_module_id",
+        "finishing_parts",
+        "hinge",
+        "doors",
+        "open",
+        "__kcs_hood_restore",
+        "__kcs_sink_stove_restore"
+      ],
+      "activate": {
+        "category": "Wall",
+        "level": "wall",
+        "kind": "hood",
+        "front": "wall_mounted_hood_598",
+        "width_mm": 600,
+        "height_mm": 630,
+        "depth_mm": 471,
+        "drawers": 0,
+        "shelves": 0
+      }
+    }
+  ],
+  "island_module_types": [
+    {
+      "value": "door",
+      "label": "Door cabinet",
+      "fixed_width": false
+    },
+    {
+      "value": "drawers",
+      "label": "Drawer cabinet",
+      "fixed_width": false
+    },
+    {
+      "value": "oven_housing",
+      "label": "Built-in oven",
+      "fixed_width": true
+    },
+    {
+      "value": "built_in_dishwasher_598",
+      "label": "Integrated dishwasher",
+      "fixed_width": true
+    },
+    {
+      "value": "under_counter_fridge",
+      "label": "Built-in bar fridge",
+      "fixed_width": true
+    },
+    {
+      "value": "pullout_waste_sorting_600",
+      "label": "Waste sorter",
+      "fixed_width": true
+    },
+    {
+      "value": "under_sink_waste_sorting_600",
+      "label": "Under-sink waste",
+      "fixed_width": true
+    }
+  ],
+  "island_fronts": [
+    {
+      "value": "door",
+      "label": "Door"
+    },
+    {
+      "value": "drawers",
+      "label": "Drawers"
+    }
+  ],
+  "menu_action_groups": {
+    "cabinet_settings": "Cabinet settings",
+    "cabinet_services": "Appliances & services",
+    "cabinet_finishing": "Finish & notes",
+    "cabinet_native": "Native editing",
+    "cabinet_native_remove": "Remove",
+    "cabinet_native_exit": "Exit",
+    "kitchen_root_scene": "Kitchen viewer",
+    "kitchen_root_cabinets": "Kitchen cabinets",
+    "kitchen_root_view": "Viewer controls",
+    "island_module_configuration": "Module settings",
+    "island_module_services": "Appliances & services",
+    "island_module_organization": "Module organization",
+    "island_module_view": "Island view",
+    "island_native_exit": "Exit",
+    "island_root_options": "Island options",
+    "island_root_lifecycle": "Create & update",
+    "island_root_view": "Island view",
+    "cabinet_edit": "Edit cabinet"
+  },
+  "menu_actions": [
+    {
+      "id": "cabinet.settings",
+      "target": "cabinet",
+      "kind": "builder",
+      "label": "Cabinet settings",
+      "group": "cabinet_settings",
+      "order": 10,
+      "command": "cabinet.render_settings"
+    },
+    {
+      "id": "cabinet.open_close",
+      "target": "cabinet",
+      "kind": "builder",
+      "label": "Open / close",
+      "group": "cabinet_settings",
+      "order": 20,
+      "command": "cabinet.render_open_close",
+      "visible_when": "detailed_interiors"
+    },
+    {
+      "id": "cabinet.appliances",
+      "target": "cabinet",
+      "kind": "builder",
+      "label": "Worktop & appliances",
+      "group": "cabinet_services",
+      "order": 30,
+      "command": "cabinet.render_appliances"
+    },
+    {
+      "id": "cabinet.finishing",
+      "target": "cabinet",
+      "kind": "builder",
+      "label": "Finishing parts",
+      "group": "cabinet_finishing",
+      "order": 40,
+      "command": "cabinet.render_finishing",
+      "surfaces": [
+        "native"
+      ]
+    },
+    {
+      "id": "cabinet.finish",
+      "target": "cabinet",
+      "kind": "item",
+      "label": "Materials & hardware…",
+      "group": "cabinet_finishing",
+      "order": 50,
+      "command": "open_finish"
+    },
+    {
+      "id": "cabinet.notes",
+      "target": "cabinet",
+      "kind": "item",
+      "label": "Cabinet notes…",
+      "group": "cabinet_finishing",
+      "order": 51,
+      "command": "open_notes"
+    },
+    {
+      "id": "cabinet.native.edit",
+      "target": "cabinet",
+      "kind": "item",
+      "label": "Edit cabinet…",
+      "group": "cabinet_edit",
+      "order": 1,
+      "command": "cabinet.edit",
+      "enabled_when": "editable",
+      "surfaces": [
+        "native"
+      ]
+    },
+    {
+      "id": "cabinet.native.organize",
+      "target": "cabinet",
+      "kind": "builder",
+      "label": "Manage cabinet",
+      "group": "cabinet_native",
+      "order": 61,
+      "command": "cabinet.render_organize",
+      "surfaces": [
+        "native"
+      ]
+    },
+    {
+      "id": "cabinet.native.kitchen",
+      "target": "cabinet",
+      "kind": "builder",
+      "label": "Kitchen",
+      "group": "cabinet_native",
+      "order": 62,
+      "command": "cabinet.render_kitchen",
+      "visible_when": "managed_kitchen",
+      "surfaces": [
+        "native"
+      ]
+    },
+    {
+      "id": "cabinet.native.resize",
+      "target": "cabinet",
+      "kind": "item",
+      "label": "Resize cabinet (stretch)",
+      "group": "cabinet_native",
+      "order": 63,
+      "command": "cabinet.resize",
+      "visible_when": "standalone_resize_available",
+      "surfaces": [
+        "native"
+      ]
+    },
+    {
+      "id": "cabinet.native.move_left",
+      "target": "cabinet",
+      "kind": "item",
+      "label": "Switch with cabinet on left",
+      "group": "cabinet_native",
+      "order": 64,
+      "command": "cabinet.move_left",
+      "visible_when": "auto_run_kitchen",
+      "surfaces": [
+        "native"
+      ]
+    },
+    {
+      "id": "cabinet.native.move_right",
+      "target": "cabinet",
+      "kind": "item",
+      "label": "Switch with cabinet on right",
+      "group": "cabinet_native",
+      "order": 65,
+      "command": "cabinet.move_right",
+      "visible_when": "auto_run_kitchen",
+      "surfaces": [
+        "native"
+      ]
+    },
+    {
+      "id": "cabinet.native.remove",
+      "target": "cabinet",
+      "kind": "item",
+      "label": "Remove cabinet — leave gap",
+      "group": "cabinet_native_remove",
+      "order": 70,
+      "command": "cabinet.remove",
+      "enabled_when": "editable",
+      "danger": true,
+      "surfaces": [
+        "native"
+      ]
+    },
+    {
+      "id": "cabinet.native.exit",
+      "target": "cabinet",
+      "kind": "item",
+      "label": "Exit cabinet editing",
+      "group": "cabinet_native_exit",
+      "order": 80,
+      "command": "exit_native_editing",
+      "surfaces": [
+        "native"
+      ]
+    },
+    {
+      "id": "kitchen.root.open_configurator",
+      "target": "kitchen_root",
+      "kind": "item",
+      "label": "Open Kitchen in Configurator…",
+      "group": "kitchen_root_scene",
+      "order": 10,
+      "command": "kitchen.open_configurator",
+      "surfaces": [
+        "native"
+      ]
+    },
+    {
+      "id": "kitchen.root.fit",
+      "target": "kitchen_root",
+      "kind": "item",
+      "label": "Fit entire kitchen",
+      "group": "kitchen_root_scene",
+      "order": 20,
+      "command": "kitchen.fit",
+      "surfaces": [
+        "browser"
+      ]
+    },
+    {
+      "id": "kitchen.root.focus",
+      "target": "kitchen_root",
+      "kind": "item",
+      "label": "Focus selected",
+      "group": "kitchen_root_scene",
+      "order": 21,
+      "command": "kitchen.focus_selection",
+      "enabled_when": "has_selection",
+      "surfaces": [
+        "browser"
+      ]
+    },
+    {
+      "id": "kitchen.root.isolate",
+      "target": "kitchen_root",
+      "kind": "item",
+      "label": "Show selected only",
+      "checked_label": "Show all cabinets",
+      "group": "kitchen_root_scene",
+      "order": 22,
+      "command": "kitchen.toggle_isolation",
+      "enabled_when": "has_selection_or_isolation",
+      "surfaces": [
+        "browser"
+      ]
+    },
+    {
+      "id": "kitchen.root.show_hidden",
+      "target": "kitchen_root",
+      "kind": "item",
+      "label": "Show hidden cabinets",
+      "count_label": "Show hidden cabinets ({count})",
+      "group": "kitchen_root_scene",
+      "order": 23,
+      "command": "kitchen.show_hidden",
+      "enabled_when": "has_hidden",
+      "surfaces": [
+        "browser"
+      ]
+    },
+    {
+      "id": "kitchen.root.open_all",
+      "target": "kitchen_root",
+      "kind": "item",
+      "label": "Open all cabinets",
+      "group": "kitchen_root_cabinets",
+      "order": 30,
+      "command": "kitchen.open_all",
+      "visible_when": "detailed_interiors"
+    },
+    {
+      "id": "kitchen.root.close_all",
+      "target": "kitchen_root",
+      "kind": "item",
+      "label": "Close all cabinets",
+      "group": "kitchen_root_cabinets",
+      "order": 31,
+      "command": "kitchen.close_all",
+      "visible_when": "detailed_interiors"
+    },
+    {
+      "id": "kitchen.root.catalog",
+      "target": "kitchen_root",
+      "kind": "item",
+      "label": "Open catalog rail",
+      "group": "kitchen_root_cabinets",
+      "order": 32,
+      "command": "kitchen.open_catalog",
+      "visible_when": "embedded_viewer",
+      "surfaces": [
+        "browser"
+      ]
+    },
+    {
+      "id": "kitchen.root.worktop",
+      "target": "kitchen_root",
+      "kind": "item",
+      "label": "Continuous worktop across seams",
+      "group": "kitchen_root_cabinets",
+      "order": 33,
+      "command": "kitchen.toggle_seamless_worktop",
+      "visible_when": "has_build_settings"
+    },
+    {
+      "id": "kitchen.root.front",
+      "target": "kitchen_root",
+      "kind": "item",
+      "label": "Front elevation",
+      "group": "kitchen_root_view",
+      "order": 40,
+      "command": "kitchen.front_view",
+      "surfaces": [
+        "browser"
+      ]
+    },
+    {
+      "id": "kitchen.root.perspective",
+      "target": "kitchen_root",
+      "kind": "item",
+      "label": "3D perspective",
+      "group": "kitchen_root_view",
+      "order": 41,
+      "command": "kitchen.perspective_view",
+      "surfaces": [
+        "browser"
+      ]
+    },
+    {
+      "id": "kitchen.root.dimensions",
+      "target": "kitchen_root",
+      "kind": "item",
+      "label": "Dimensions",
+      "group": "kitchen_root_view",
+      "order": 42,
+      "command": "kitchen.toggle_dimensions",
+      "surfaces": [
+        "browser"
+      ]
+    },
+    {
+      "id": "kitchen.root.recommendations",
+      "target": "kitchen_root",
+      "kind": "item",
+      "label": "Hide recommendations",
+      "checked_label": "Show recommendations",
+      "group": "kitchen_root_view",
+      "order": 43,
+      "command": "kitchen.toggle_recommendations",
+      "visible_when": "freeform",
+      "surfaces": [
+        "browser"
+      ]
+    },
+    {
+      "id": "kitchen.root.restore_spaces",
+      "target": "kitchen_root",
+      "kind": "item",
+      "label": "Restore dismissed spaces",
+      "group": "kitchen_root_view",
+      "order": 44,
+      "command": "kitchen.restore_spaces",
+      "visible_when": "has_dismissed_spaces",
+      "surfaces": [
+        "browser"
+      ]
+    },
+    {
+      "id": "kitchen.root.clear_selection",
+      "target": "kitchen_root",
+      "kind": "item",
+      "label": "Clear selection",
+      "group": "kitchen_root_view",
+      "order": 45,
+      "command": "kitchen.clear_selection",
+      "enabled_when": "has_selection",
+      "surfaces": [
+        "browser"
+      ]
+    },
+    {
+      "id": "kitchen.root.exit",
+      "target": "kitchen_root",
+      "kind": "item",
+      "label": "Exit Kitchen Cabinet Editing",
+      "group": "kitchen_root_view",
+      "order": 90,
+      "command": "exit_native_editing",
+      "visible_when": "active_native_tool",
+      "surfaces": [
+        "native"
+      ]
+    },
+    {
+      "id": "island.module.type",
+      "target": "island_module",
+      "kind": "submenu",
+      "source": "island_module_types",
+      "label": "Module type",
+      "group": "island_module_configuration",
+      "order": 10,
+      "command": "island.set_type"
+    },
+    {
+      "id": "island.module.front",
+      "target": "island_module",
+      "kind": "submenu",
+      "source": "island_fronts",
+      "label": "Cabinet front",
+      "group": "island_module_configuration",
+      "order": 20,
+      "command": "island.set_front"
+    },
+    {
+      "id": "island.module.drawers",
+      "target": "island_module",
+      "kind": "submenu",
+      "source": "drawer_layouts",
+      "label": "Drawer stack",
+      "group": "island_module_configuration",
+      "order": 30,
+      "command": "island.set_drawer_layout",
+      "visible_when": "front_drawers"
+    },
+    {
+      "id": "island.module.doors",
+      "target": "island_module",
+      "kind": "submenu",
+      "source": "door_layouts",
+      "label": "Door layout",
+      "group": "island_module_configuration",
+      "order": 31,
+      "command": "island.set_doors",
+      "visible_when": "front_door"
+    },
+    {
+      "id": "island.module.hinge",
+      "target": "island_module",
+      "kind": "submenu",
+      "source": "hinge_sides",
+      "label": "Hinge",
+      "group": "island_module_configuration",
+      "order": 32,
+      "command": "island.set_hinge",
+      "visible_when": "front_hinged"
+    },
+    {
+      "id": "island.module.open_selected",
+      "target": "island_module",
+      "kind": "item",
+      "label": "Open selected cabinet",
+      "group": "island_module_configuration",
+      "order": 35,
+      "command": "island.open_selected",
+      "visible_when": "detailed_interiors",
+      "enabled_when": "island_module_can_open"
+    },
+    {
+      "id": "island.module.close_selected",
+      "target": "island_module",
+      "kind": "item",
+      "label": "Close selected cabinet",
+      "group": "island_module_configuration",
+      "order": 36,
+      "command": "island.close_selected",
+      "visible_when": "detailed_interiors",
+      "enabled_when": "island_module_can_close"
+    },
+    {
+      "id": "island.module.sink",
+      "target": "island_module",
+      "kind": "submenu",
+      "source": "sinks",
+      "label": "Sink",
+      "group": "island_module_services",
+      "order": 40,
+      "command": "island.set_sink",
+      "visible_when": "supports_sink"
+    },
+    {
+      "id": "island.module.cooktop",
+      "target": "island_module",
+      "kind": "submenu",
+      "source": "cooktops",
+      "label": "Cooktop",
+      "group": "island_module_services",
+      "order": 41,
+      "command": "island.set_cooktop",
+      "visible_when": "supports_cooktop"
+    },
+    {
+      "id": "island.module.oven",
+      "target": "island_module",
+      "kind": "submenu",
+      "source": "ovens",
+      "label": "Oven appliance",
+      "group": "island_module_services",
+      "order": 42,
+      "command": "island.set_oven",
+      "visible_when": "front_oven"
+    },
+    {
+      "id": "island.module.replacements",
+      "target": "island_module",
+      "kind": "submenu",
+      "source": "base_replacements",
+      "label": "Cabinet replacements",
+      "group": "island_module_services",
+      "order": 43,
+      "command": "island.replace_product"
+    },
+    {
+      "id": "island.module.width",
+      "target": "island_module",
+      "kind": "item",
+      "label": "Edit module width…",
+      "group": "island_module_organization",
+      "order": 50,
+      "command": "island.edit_width",
+      "enabled_when": "module_width_editable"
+    },
+    {
+      "id": "island.module.focus",
+      "target": "island_module",
+      "kind": "item",
+      "label": "Focus selected module",
+      "group": "island_module_organization",
+      "order": 51,
+      "command": "island.focus_module"
+    },
+    {
+      "id": "island.module.move_left",
+      "target": "island_module",
+      "kind": "item",
+      "label": "Move module left",
+      "group": "island_module_organization",
+      "order": 60,
+      "command": "island.move_left",
+      "enabled_when": "module_not_first"
+    },
+    {
+      "id": "island.module.move_right",
+      "target": "island_module",
+      "kind": "item",
+      "label": "Move module right",
+      "group": "island_module_organization",
+      "order": 61,
+      "command": "island.move_right",
+      "enabled_when": "module_not_last"
+    },
+    {
+      "id": "island.module.remove",
+      "target": "island_module",
+      "kind": "item",
+      "label": "Remove module",
+      "group": "island_module_organization",
+      "order": 62,
+      "command": "island.remove_module",
+      "danger": true,
+      "enabled_when": "module_removable"
+    },
+    {
+      "id": "island.module.finish",
+      "target": "island_module",
+      "kind": "item",
+      "label": "Materials & hardware…",
+      "group": "island_module_organization",
+      "order": 70,
+      "command": "open_finish"
+    },
+    {
+      "id": "island.module.notes",
+      "target": "island_module",
+      "kind": "item",
+      "label": "Cabinet notes…",
+      "group": "island_module_organization",
+      "order": 71,
+      "command": "open_notes"
+    },
+    {
+      "id": "island.module.fit",
+      "target": "island_module",
+      "kind": "item",
+      "label": "Fit entire island",
+      "group": "island_module_view",
+      "order": 90,
+      "command": "island.fit",
+      "surfaces": [
+        "browser"
+      ]
+    },
+    {
+      "id": "island.module.exit",
+      "target": "island_module",
+      "kind": "item",
+      "label": "Exit Kitchen Cabinet Editing",
+      "group": "island_native_exit",
+      "order": 99,
+      "command": "exit_native_editing",
+      "visible_when": "active_native_tool",
+      "surfaces": [
+        "native"
+      ]
+    },
+    {
+      "id": "island.root.open_configurator",
+      "target": "island_root",
+      "kind": "item",
+      "label": "Open Island in Configurator…",
+      "group": "island_root_options",
+      "order": 10,
+      "command": "island.open_configurator"
+    },
+    {
+      "id": "island.root.add_module",
+      "target": "island_root",
+      "kind": "item",
+      "label": "Add cabinet module",
+      "group": "island_root_options",
+      "order": 20,
+      "command": "island.add_module",
+      "enabled_when": "module_count_below_max"
+    },
+    {
+      "id": "island.root.open_all",
+      "target": "island_root",
+      "kind": "item",
+      "label": "Open all island cabinets",
+      "group": "island_root_options",
+      "order": 30,
+      "command": "island.open_all",
+      "visible_when": "detailed_interiors",
+      "enabled_when": "island_can_open"
+    },
+    {
+      "id": "island.root.close_all",
+      "target": "island_root",
+      "kind": "item",
+      "label": "Close all island cabinets",
+      "group": "island_root_options",
+      "order": 31,
+      "command": "island.close_all",
+      "visible_when": "detailed_interiors",
+      "enabled_when": "island_can_close"
+    },
+    {
+      "id": "island.root.interiors",
+      "target": "island_root",
+      "kind": "item",
+      "label": "Hide cabinet interiors",
+      "checked_label": "Show cabinet interiors",
+      "group": "island_root_options",
+      "order": 32,
+      "command": "island.toggle_interiors"
+    },
+    {
+      "id": "island.root.lamps",
+      "target": "island_root",
+      "kind": "item",
+      "label": "Add lamps",
+      "checked_label": "Remove lamps",
+      "group": "island_root_options",
+      "order": 34,
+      "command": "island.toggle_lamps",
+      "enabled_when": "lamp_layout_available"
+    },
+    {
+      "id": "island.module.lamps",
+      "target": "island_module",
+      "kind": "item",
+      "label": "Add lamps",
+      "checked_label": "Remove lamps",
+      "group": "island_root_options",
+      "order": 91,
+      "command": "island.toggle_lamps",
+      "enabled_when": "lamp_layout_available"
+    },
+    {
+      "id": "island.root.reset",
+      "target": "island_root",
+      "kind": "item",
+      "label": "Reset island design",
+      "group": "island_root_options",
+      "order": 40,
+      "command": "island.reset",
+      "danger": true
+    },
+    {
+      "id": "island.root.finish",
+      "target": "island_root",
+      "kind": "item",
+      "label": "Materials & hardware…",
+      "group": "island_root_options",
+      "order": 50,
+      "command": "open_finish"
+    },
+    {
+      "id": "island.root.notes",
+      "target": "island_root",
+      "kind": "item",
+      "label": "Cabinet notes…",
+      "group": "island_root_options",
+      "order": 51,
+      "command": "open_notes"
+    },
+    {
+      "id": "island.root.update",
+      "target": "island_root",
+      "kind": "item",
+      "label": "Update selected island",
+      "plural_label": "Update selected islands",
+      "group": "island_root_lifecycle",
+      "order": 60,
+      "command": "island.update_selection",
+      "visible_when": "editing_island",
+      "enabled_when": "island_update_available",
+      "surfaces": [
+        "browser"
+      ]
+    },
+    {
+      "id": "island.root.create_new",
+      "target": "island_root",
+      "kind": "item",
+      "label": "Create as new island",
+      "group": "island_root_lifecycle",
+      "order": 61,
+      "command": "island.create",
+      "visible_when": "editing_island",
+      "enabled_when": "island_create_available",
+      "surfaces": [
+        "browser"
+      ]
+    },
+    {
+      "id": "island.root.create_place",
+      "target": "island_root",
+      "kind": "item",
+      "label": "Create & place island",
+      "group": "island_root_lifecycle",
+      "order": 60,
+      "command": "island.create",
+      "visible_when": "not_editing_island",
+      "enabled_when": "island_create_available",
+      "surfaces": [
+        "browser"
+      ]
+    },
+    {
+      "id": "island.root.fit",
+      "target": "island_root",
+      "kind": "item",
+      "label": "Fit entire island",
+      "group": "island_root_view",
+      "order": 70,
+      "command": "island.fit",
+      "surfaces": [
+        "browser"
+      ]
+    },
+    {
+      "id": "island.root.front",
+      "target": "island_root",
+      "kind": "item",
+      "label": "Front elevation",
+      "group": "island_root_view",
+      "order": 71,
+      "command": "island.front_view",
+      "surfaces": [
+        "browser"
+      ]
+    },
+    {
+      "id": "island.root.perspective",
+      "target": "island_root",
+      "kind": "item",
+      "label": "3D perspective",
+      "group": "island_root_view",
+      "order": 72,
+      "command": "island.perspective_view",
+      "surfaces": [
+        "browser"
+      ]
+    },
+    {
+      "id": "island.root.dimensions",
+      "target": "island_root",
+      "kind": "item",
+      "label": "Dimensions",
+      "group": "island_root_view",
+      "order": 73,
+      "command": "island.toggle_dimensions",
+      "surfaces": [
+        "browser"
+      ]
+    },
+    {
+      "id": "island.root.clear_selection",
+      "target": "island_root",
+      "kind": "item",
+      "label": "Clear module selection",
+      "group": "island_root_view",
+      "order": 74,
+      "command": "island.clear_selection",
+      "enabled_when": "has_module_selection",
+      "surfaces": [
+        "browser"
+      ]
+    },
+    {
+      "id": "island.root.exit",
+      "target": "island_root",
+      "kind": "item",
+      "label": "Exit Kitchen Cabinet Editing",
+      "group": "island_native_exit",
+      "order": 99,
+      "command": "exit_native_editing",
+      "visible_when": "active_native_tool",
+      "surfaces": [
+        "native"
+      ]
+    },
+    {
+      "id": "cabinet.native.appearance",
+      "target": "cabinet",
+      "kind": "builder",
+      "label": "Copy appearance",
+      "group": "cabinet_finishing",
+      "order": 52,
+      "command": "cabinet.render_appearance",
+      "surfaces": [
+        "native"
+      ]
+    }
+  ],
+  "drawer_profiles": [
+    {
+      "id": "equal",
+      "count": 1,
+      "label": "Full-height · 100%"
+    },
+    {
+      "id": "equal",
+      "count": 2,
+      "label": "Equal halves · 50 / 50"
+    },
+    {
+      "id": "30_70",
+      "count": 2,
+      "label": "Deep bottom · 30 / 70"
+    },
+    {
+      "id": "equal",
+      "count": 3,
+      "label": "Equal thirds · 33⅓ / 33⅓ / 33⅓"
+    },
+    {
+      "id": "25_25_50",
+      "count": 3,
+      "label": "Deep bottom · 25 / 25 / 50"
+    },
+    {
+      "id": "equal",
+      "count": 4,
+      "label": "Equal quarters · 25 / 25 / 25 / 25"
+    },
+    {
+      "id": "20_20_30_30",
+      "count": 4,
+      "label": "Deep bottom · 20 / 20 / 30 / 30"
+    },
+    {
+      "id": "equal",
+      "count": 5,
+      "label": "Equal stack · 5 fronts"
+    },
+    {
+      "id": "equal",
+      "count": 6,
+      "label": "Equal stack · 6 fronts"
+    },
+    {
+      "id": "equal",
+      "count": 7,
+      "label": "Equal stack · 7 fronts"
+    },
+    {
+      "id": "equal",
+      "count": 8,
+      "label": "Equal stack · 8 fronts"
+    }
+  ],
+  "primary_drawer_counts": [
+    2,
+    3,
+    4
+  ]
+}

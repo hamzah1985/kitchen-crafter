@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+  <script>
+    (function () {
+      var choice = "light";
+      try { choice = localStorage.getItem("kcs_theme") || "light"; } catch (error) {}
+      if (["system", "light", "dark"].indexOf(choice) < 0) choice = "light";
+      var dark = choice === "dark" || (choice === "system" && window.matchMedia &&
+        window.matchMedia("(prefers-color-scheme: dark)").matches);
+      document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+      document.documentElement.setAttribute("data-theme-choice", choice);
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css?v=1.0.3-b330">
+  <link rel="stylesheet" href="navigation_ux.css?v=1.0.3-b330">
+  <link rel="stylesheet" href="workflow_ux.css?v=1.0.3-b330">
+  <link rel="stylesheet" href="compact_ui.css?v=1.0.3-b330">
+  <link rel="stylesheet" href="compact_builders.css?v=1.0.3-b330">
+  <link rel="stylesheet" href="compact_plan.css?v=1.0.3-b330">
+  <title>Kitchen Crafter</title>
+</head>
+<body class="kc-compact-ui">
+<div id="app-column">
+  <div class="kc-windowbar" aria-hidden="true">
+    <div class="kc-window-dots"><i></i><i></i><i></i></div>
+    <span>Kitchen Crafter</span>
+  </div>
+  <header class="topbar">
+    <!-- Kept in the DOM for the app script and the About menu entry; the compact shell
+         hides both. -->
+    <span id="count" class="count" role="status" aria-live="polite"></span>
+    <button id="aboutBtn" class="help-topbtn" type="button"
+            aria-label="About Kitchen Crafter"
+            title="Kitchen Crafter v1.0.3 (build 330) by Bogdan Demchenko">B330</button>
+
+    <!-- One row carries the workflow tabs and the panel actions. The tab strip
+         scrolls when the panel is too narrow to show every tab. Native
+         line-layout controls now live in Settings, so Configurator is no longer
+         a separate workflow tab. -->
+    <div class="workflow-tabs-wrap">
+      <button id="workflowTabsPrev" class="workflow-tabs-arrow" type="button" aria-label="Show earlier tabs" title="Show earlier tabs" hidden>&#8249;</button>
+      <div class="workflow-tabs" role="tablist" aria-label="Workflow">
+      <button id="workflowCatalog" class="workflow-tab active" type="button" role="tab" aria-selected="true">
+        <span>Catalog</span>
+      </button>
+      <button id="workflowSets" class="workflow-tab" type="button" role="tab" aria-selected="false">
+        <span>Sets</span>
+      </button>
+      <button id="workflowCustom" class="workflow-tab" type="button" role="tab" aria-selected="false">
+        <span>Custom</span>
+      </button>
+      <button id="workflowIsland" class="workflow-tab" type="button" role="tab" aria-selected="false">
+        <span>Island</span>
+      </button>
+      <button id="workflowSettings" class="workflow-tab" type="button" role="tab" aria-selected="false">
+        <span>Plan</span>
+      </button>
+      </div>
+      <button id="workflowTabsNext" class="workflow-tabs-arrow" type="button" aria-label="Show later tabs" title="Show later tabs" hidden>&#8250;</button>
+      <div class="kc-topbar-actions">
+        <button id="kcPreferencesBtn" class="kc-iconbtn" type="button"
+                aria-label="Preferences" title="Preferences">
+          <svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+        <button id="kcMoreBtn" class="kc-iconbtn" type="button"
+                aria-label="More actions" aria-expanded="false" title="More actions">
+          <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>
+        </button>
+      </div>
+    </div>
+    <!-- Compatibility alias for older callbacks/tests that still request the
+         internal "auto" route. It is intentionally outside the tab list and
+         is never a visible workflow button. -->
+      <button id="workflowAuto" type="button" hidden tabindex="-1" aria-hidden="true">Configurator</button>
+
+    <div id="kcCatalogHeading" class="kc-catalog-heading" aria-hidden="true"></div>
+
+    <nav id="categories" class="filters" aria-label="Cabinet categories"></nav>
+
+    <div id="catalogTools" class="catalog-tools" aria-label="Catalog tools">
+      <label class="catalog-saved-toggle">
+        <input id="catalogSavedOnly" type="checkbox" aria-controls="grid">
+        <svg class="kc-bookmark-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 3h12v18l-6-4-6 4z"/>
+        </svg>
+        <span>Saved only</span>
+      </label>
+      <label class="catalog-saved-toggle catalog-draw-toggle" title="Pick a cabinet, click the wall line, type a length and press Enter. Up/Down flips the side, Left/Right flips the hinge. Pick the next cabinet to carry on from the end of the run.">
+        <input id="catalogDrawMode" type="checkbox">
+        <svg class="kc-pencil-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="m3.25 20.75 1.22-4.43L16.2 4.6a2.4 2.4 0 0 1 3.4 0l.05.05a2.4 2.4 0 0 1 0 3.4L7.9 19.8l-4.65.95Z"/>
+          <path d="m4.47 16.32 3.43 3.43m7.68-14.53 3.2 3.2M6.05 14.74l3.43 3.43"/>
+          <path class="kc-pencil-tip" d="m3.25 20.75 1.22-4.43 3.43 3.43-4.65 1Z"/>
+        </svg>
+        <span>Draw run</span>
+      </label>
+    </div>
+
+    <div class="dimbar">
+      <label class="stylesel" title="Front style">
+        <span>Style</span>
+        <select id="stylePick"></select>
+        <select id="catalogStylePick" aria-label="Catalog style" hidden></select>
+        <select id="islandStylePick" aria-label="Island style" hidden></select>
+      </label>
+      <button id="toggleFinish" class="dimtoggle" aria-expanded="false" aria-controls="finishbar">
+        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.6-.9 1.2-1.7-.5-1 .2-2.3 1.4-2.3H17a4 4 0 0 0 4-4c0-5-4-10-9-10Z"/><circle cx="8" cy="10" r="1.2"/><circle cx="12" cy="7.5" r="1.2"/><circle cx="16" cy="10.5" r="1.2"/></svg>
+        <span>Finish</span>
+        <span id="finishMini" class="finishmini" aria-hidden="true"></span>
+        <span class="chev">&#9662;</span>
+      </button>
+      <button id="toggleNotes" class="dimtoggle" aria-expanded="false" aria-controls="notesbar">
+        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h9l5 5v13H5V3Z"/><path d="M14 3v5h5M8 13h8M8 17h5"/></svg>
+        <span>Notes</span>
+        <span class="chev">&#9662;</span>
+      </button>
+      <button id="toggleAdvanced" class="dimtoggle legacy-custom-toggle" aria-expanded="false" aria-controls="advanced" hidden>
+        <span>Build custom</span>
+        <span class="chev">&#9662;</span>
+      </button>
+      <button id="toggleDims" class="dimtoggle" aria-expanded="false" aria-controls="dimfilters">
+        <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18l-7 8v6l-4 2v-8L3 5Z"/></svg>
+        <span>Filters</span>
+        <span class="chev">&#9662;</span>
+      </button>
+      <button id="reset" class="reset" hidden>Reset</button>
+      <span id="selectionHint" class="selection-hint">Select a cabinet or island in SketchUp to edit</span>
+    </div>
+
+    <div id="finishbar" class="finishbar" hidden>
+      <div class="fs-sec">
+        <div class="fs-label">Active finish</div>
+        <div class="fs-colorrow">
+          <span class="finishswatchwrap">
+            <button id="finishSwatch" class="finishswatch" title="Finish colour" aria-label="Finish colour"></button>
+            <input type="color" id="finishPick" value="#f2f2f0" aria-label="Finish colour">
+          </span>
+          <span id="finishName" class="colorlabel">matt white</span>
+        </div>
+        <div id="fsQuick" class="fs-quick"></div>
+      </div>
+
+      <div class="fs-sec">
+        <div class="fs-row2">
+          <label class="fs-field">
+            <span class="fs-fl">Apply current finish to</span>
+            <select id="matMode">
+              <option value="fronts_only" selected>Fronts</option>
+              <option value="fronts">Fronts &amp; plinth</option>
+              <option value="full">Whole cabinet &middot; carcass, fronts &amp; plinth</option>
+            </select>
+          </label>
+        </div>
+        <details class="finish-properties">
+          <summary>Grain &amp; texture</summary>
+        <label class="fs-check fs-direction" id="panelDirectionWrap" title="Run the finish vertically on stiles and centre panels, and horizontally on rails and wide panels">
+          <input type="checkbox" id="panelDirection">
+          <span id="panelDirectionLabel">Match grain / tone to panel direction</span>
+        </label>
+        <label class="fs-field fs-texture-direction" id="textureDirectionWrap" hidden>
+          <span class="fs-fl">Texture grain in uploaded image</span>
+          <select id="textureDirection">
+            <option value="vertical" selected>Vertical (top → bottom)</option>
+            <option value="horizontal">Horizontal (left → right)</option>
+          </select>
+        </label>
+        <div id="textureControls" class="texture-controls" hidden>
+          <div class="fs-row3">
+            <label class="fs-field">
+              <span class="fs-fl">Image width</span>
+              <span class="number-unit"><input id="textureWidth" type="number" min="10" max="5000" step="1" value="610"><span class="project-unit">mm</span></span>
+            </label>
+            <label class="fs-field">
+              <span class="fs-fl">Image height</span>
+              <span class="number-unit"><input id="textureHeight" type="number" min="10" max="5000" step="1" value="610"><span class="project-unit">mm</span></span>
+            </label>
+            <label class="fs-field">
+              <span class="fs-fl">Rotation</span>
+              <select id="textureRotation">
+                <option value="0" selected>0°</option><option value="90">90°</option>
+                <option value="180">180°</option><option value="270">270°</option>
+              </select>
+            </label>
+          </div>
+          <div class="fs-row3">
+            <label class="fs-field">
+              <span class="fs-fl">Horizontal offset</span>
+              <span class="number-unit"><input id="textureOffsetX" type="number" min="-5000" max="5000" step="1" value="0"><span class="project-unit">mm</span></span>
+            </label>
+            <label class="fs-field">
+              <span class="fs-fl">Vertical offset</span>
+              <span class="number-unit"><input id="textureOffsetY" type="number" min="-5000" max="5000" step="1" value="0"><span class="project-unit">mm</span></span>
+            </label>
+            <label class="fs-field">
+              <span class="fs-fl">Match pattern</span>
+              <select id="textureMatch">
+                <option value="continuous" selected>Continuous sheet</option>
+                <option value="independent">Independent panels</option>
+                <option value="bookmatch">Bookmatch pairs</option>
+                <option value="slip_match">Slip match</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        </details>
+        <label class="fs-field">
+          <span class="fs-fl">Open doors / drawers</span>
+          <span class="fs-slider">
+            <input type="range" id="openAmt" min="0" max="100" step="5" value="0">
+            <span id="openAmtVal" class="open-val">0%</span>
+          </span>
+        </label>
+      </div>
+
+      <div class="fs-sec" id="handleSection">
+        <details class="finish-properties">
+          <summary>Handles</summary>
+        <div id="handleUnavailable" class="fs-hint" hidden>This front style is handleless.</div>
+        <div class="fs-row2 handle-controls">
+          <label class="fs-field">
+            <span class="fs-fl">Handle style</span>
+            <select id="handleStyle">
+              <option value="auto" selected>Automatic</option>
+              <option value="round_bar">Round bar pull</option>
+              <option value="square_bar">Square bar pull</option>
+              <option value="t_bar">T-bar pull</option>
+              <option value="arch">Arch pull</option>
+              <option value="bow">Bow pull</option>
+              <option value="cup_pull">Cup pull</option>
+              <option value="knob">Round knob</option>
+              <option value="ring_pull">Ring pull</option>
+              <option value="leather_tab">Leather tab</option>
+              <option value="edge">Edge pull</option>
+              <option value="recessed_pull">Recessed pull</option>
+              <option value="none">No handles</option>
+            </select>
+          </label>
+          <label class="fs-field">
+            <span class="fs-fl">Hole spacing (C/C)</span>
+            <select id="handleSize">
+              <option value="64">Mini · 64 mm</option>
+              <option value="96">Compact · 96 mm</option>
+              <option value="128" selected>Standard · 128 mm</option>
+              <option value="160">Medium · 160 mm</option>
+              <option value="192">Large · 192 mm</option>
+              <option value="256">Wide · 256 mm</option>
+              <option value="320">Long · 320 mm</option>
+              <option value="480">Appliance · 480 mm</option>
+            </select>
+          </label>
+        </div>
+        <div class="fs-row2 handle-controls">
+          <label class="fs-field">
+            <span class="fs-fl">Metal tone</span>
+            <select id="handleTone">
+              <option value="auto" selected>Automatic (black pull / brass knob)</option>
+              <option value="#9fa4aa">Brushed stainless</option>
+              <option value="#b7b2aa">Satin nickel</option>
+              <option value="#d7d9dc">Polished chrome</option>
+              <option value="#242424">Matte black</option>
+              <option value="#b58a3c">Brushed brass</option>
+              <option value="#7b6041">Antique bronze</option>
+              <option value="#f2f1ed">Soft white</option>
+              <option value="custom">Custom colour…</option>
+            </select>
+          </label>
+          <label class="handle-color-field">
+            <span class="fs-fl">Custom tone</span>
+            <input type="color" id="handleColor" value="#9fa4aa" aria-label="Handle colour">
+          </label>
+        </div>
+        <details class="finish-properties handle-details handle-controls">
+          <summary>Handle dimensions &amp; placement</summary>
+          <div class="fs-row3">
+            <label class="fs-field"><span class="fs-fl">Overall length</span><span class="number-unit"><input id="handleLength" type="number" min="30" max="1400" step="1" value="156"><span class="project-unit">mm</span></span></label>
+            <label class="fs-field"><span class="fs-fl">Bar / profile size</span><span class="number-unit"><input id="handleDiameter" type="number" min="3" max="40" step="0.5" value="10"><span class="project-unit">mm</span></span></label>
+            <label class="fs-field"><span class="fs-fl">Projection</span><span class="number-unit"><input id="handleProjection" type="number" min="8" max="90" step="1" value="32"><span class="project-unit">mm</span></span></label>
+          </div>
+          <div class="fs-row3">
+            <label class="fs-field"><span class="fs-fl">Orientation</span><select id="handleOrientation"><option value="auto" selected>Automatic</option><option value="horizontal">Horizontal</option><option value="vertical">Vertical</option></select></label>
+            <label class="fs-field"><span class="fs-fl">Placement</span><select id="handlePlacement"><option value="auto" selected>Automatic edge</option><option value="center">Centred</option><option value="top">Top edge</option><option value="bottom">Bottom edge</option><option value="left">Left edge</option><option value="right">Right edge</option></select></label>
+            <label class="fs-field"><span class="fs-fl">Edge inset</span><span class="number-unit"><input id="handleInset" type="number" min="10" max="250" step="1" value="45"><span class="project-unit">mm</span></span></label>
+          </div>
+          <div class="fs-row2">
+            <label class="fs-field"><span class="fs-fl">Manufacturer</span><input id="handleManufacturer" type="text" maxlength="80" placeholder="Optional"></label>
+            <label class="fs-field"><span class="fs-fl">SKU / product code</span><input id="handleSku" type="text" maxlength="60" placeholder="Optional"></label>
+          </div>
+        </details>
+        </details>
+      </div>
+
+      <div class="fs-sec">
+        <p id="finishApplySummary" class="finish-apply-summary">Select cabinets or islands in SketchUp to apply these settings.</p>
+        <div class="fs-actions">
+          <button id="recolorBtn" class="fs-btn fs-primary" disabled aria-describedby="finishApplySummary">Apply to selection</button>
+          <button id="finishUpdate" class="fs-btn" disabled hidden tabindex="-1" aria-hidden="true">Apply to selection</button>
+          <button id="finishLoad" class="fs-btn ghost" disabled title="Load the selected cabinet's settings">Load selection</button>
+          <button id="finishUpload" class="fs-btn ghost">Upload material…</button>
+          <button id="finishRemoveMat" class="fs-btn ghost" hidden title="Remove the uploaded material and revert to as-is">Remove material</button>
+          <button id="finishReset" class="fs-btn ghost" hidden>Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="notesbar" class="finishbar" hidden>
+      <div class="fs-sec">
+        <div class="fs-label">Notes for selected cabinet</div>
+        <label class="fs-field">
+          <span class="fs-fl">Product URL</span>
+          <input type="url" id="noteUrl" placeholder="https://…" spellcheck="false">
+        </label>
+        <label class="fs-field">
+          <span class="fs-fl">Notes / instructions</span>
+          <textarea id="noteText" rows="4" placeholder="e.g. soft-close hinges; client to confirm oak finish"></textarea>
+        </label>
+        <label class="fs-field">
+          <span class="fs-fl">Note category</span>
+          <select id="noteCategory">
+            <option value="general">General</option><option value="product">Product</option>
+            <option value="installer">Installer</option><option value="manufacturing">Manufacturing</option>
+            <option value="client">Client decision</option><option value="electrical">Electrical</option>
+            <option value="plumbing">Plumbing</option>
+          </select>
+        </label>
+        <label class="fs-field">
+          <span class="fs-fl">Elevation swing override</span>
+          <select id="noteSwing">
+            <option value="auto">Use global convention</option><option value="latch">Point to latch</option>
+            <option value="hinge">Point to hinge</option><option value="off">Hide for this cabinet</option>
+          </select>
+        </label>
+        <div class="fs-actions">
+          <button id="noteSave" class="fs-btn fs-primary" disabled title="Write these notes onto the selected cabinet(s)">Save notes to selection</button>
+          <button id="noteLoad" class="fs-btn ghost" disabled title="Load the selected cabinet's notes">Load selection</button>
+        </div>
+        <div class="fs-fl" style="margin-top:2px">Export all notes via Extensions &rsaquo; Kitchen Crafter &rsaquo; Export Cabinet Notes…</div>
+      </div>
+    </div>
+
+    <div id="dimfilters" class="dimfilters" hidden>
+      <div class="dimgroup" data-dim="width">
+        <div class="dimlabel">Width <span class="u">cm</span></div>
+        <div class="chips"></div>
+      </div>
+      <div class="dimgroup" data-dim="height">
+        <div class="dimlabel">Height <span class="u">cm</span> <span class="ann">(installed)</span></div>
+        <div class="chips"></div>
+      </div>
+      <div class="dimgroup" data-dim="depth">
+        <div class="dimlabel">Depth <span class="u">cm</span></div>
+        <div class="chips"></div>
+      </div>
+    </div>
+
+  </header>
+
+  <section id="kitchenStart" class="kitchen-start kc-catalog-prompt" aria-labelledby="kitchenStartTitle">
+    <svg class="kc-line-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M4 3v17h17M8 3v13h13M3 3h6m12 12v6M3 20l5-4"/>
+    </svg>
+    <div>
+      <h2 id="kitchenStartTitle">Planning a whole kitchen?</h2>
+      <p>Select room lines in SketchUp, preview a layout, then generate your kitchen.</p>
+    </div>
+    <button id="kitchenStartBtn" class="builder-utility" type="button">Build kitchen from lines <span aria-hidden="true">&#8594;</span></button>
+  </section>
+
+  <section id="thumbnailPrompt" class="kitchen-start kc-catalog-prompt" aria-labelledby="thumbnailPromptTitle">
+    <svg class="kc-line-icon" viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="3" y="4" width="18" height="16" rx="2"/>
+      <circle cx="8" cy="9" r="1.5"/>
+      <path d="m4 17 5-5 3 3 2-2 6 4"/>
+    </svg>
+    <div>
+      <h2 id="thumbnailPromptTitle">Generate missing thumbnails</h2>
+      <p>Create previews for cabinet cards without images</p>
+    </div>
+    <button id="thumbnailPromptBtn" class="builder-utility" type="button">Generate missing thumbnails <span aria-hidden="true">&#8594;</span></button>
+  </section>
+
+  <!-- Builder panel: custom cabinet creator (includes its own Options) -->
+  <div id="advanced" class="advanced" hidden>
+    <div class="adv-section">
+      <div class="adv-title-row">
+        <div class="adv-title">Create your own cabinet</div>
+        <button id="standardDims" type="button" class="builder-utility">Use standard dimensions</button>
+      </div>
+      <div id="editModeBanner" class="edit-mode-banner" hidden>
+        <div>
+          <strong id="editModeTitle">Editing selected cabinet</strong>
+          <span id="editModeDetail"></span>
+        </div>
+        <button id="cancelEditMode" type="button" class="builder-utility">Exit edit mode</button>
+      </div>
+      <div id="builderNotice" class="builder-notice" role="status" aria-live="polite" hidden>
+        <span id="builderNoticeText"></span>
+        <button id="undoDimensionChange" type="button">Undo</button>
+      </div>
+      <div class="adv-build">
+        <div class="adv-grid">
+          <label>Type
+            <select id="cType"><option>Base</option><option hidden value="Corner">Corner</option><option>Wall</option><option>Tall</option><option>Accessories</option></select>
+          </label>
+          <label>Front
+            <select id="cFront">
+              <option value="door">Door(s)</option>
+              <option value="drawers">Drawers</option>
+            </select>
+          </label>
+          <label><span id="cWLabel">Width</span> <input id="cW" type="number" min="10" max="120" step="1" value="60"> <span class="u">cm</span></label>
+          <label><span id="cHLabel">Body height</span> <input id="cH" type="number" min="15" max="360" step="0.1" value="80"> <span class="u">cm</span></label>
+          <label><span id="cDLabel">Depth</span>
+            <div class="depth-row">
+              <input id="cDcarc" type="number" min="10" max="68" step="0.1" value="60">
+              <span class="depth-unit">cm</span>
+              <span id="doorThickBadge" class="door-thick-badge">+ 1.9 cm doors</span>
+            </div>
+          </label>
+          <label id="plinthLabel">Plinth (toe kick) <input id="cPlinth" type="number" min="4" max="20" step="0.5" value="8"> <span class="u">cm</span></label>
+        </div>
+        <div id="heightBreakdown" class="height-breakdown"></div>
+      </div>
+      <div id="frontPresets" class="front-presets" aria-label="Common front layouts"></div>
+      <div id="rowEditor" class="row-editor" hidden>
+        <div class="row-editor-hdr">
+          <span class="row-editor-title">Front sections</span>
+          <span id="rowEditorAvail" class="row-avail"></span>
+          <button id="undoRowBtn" type="button" class="row-add-btn" disabled title="Undo section edit">Undo</button>
+          <button id="redoRowBtn" type="button" class="row-add-btn" disabled title="Redo section edit">Redo</button>
+          <button id="duplicateRowBtn" type="button" class="row-add-btn" title="Duplicate selected section">Duplicate</button>
+          <button id="addRowBtn" type="button" class="row-add-btn">+ Add</button>
+        </div>
+        <div class="row-editor-body">
+          <div id="frontElevation" class="front-elevation" aria-label="Proportional front-section preview"></div>
+          <div id="rowList" class="row-list"></div>
+        </div>
+        <div id="rowStatus" class="row-status" role="status" aria-live="polite"></div>
+      </div>
+      <div class="adv-subtitle">Options <span>for this cabinet</span></div>
+      <div class="adv-grid adv-options-grid">
+        <label>Shelves
+          <select id="optShelves">
+            <option>0</option><option selected>1</option><option>2</option><option>3</option><option>4</option>
+          </select>
+        </label>
+        <label>Hinge
+          <select id="optHinge"><option value="left" selected>&#9665; Left</option><option value="right">Right &#9655;</option></select>
+        </label>
+        <label>Doors
+          <select id="optDoors">
+            <option value="auto" selected>Auto</option>
+            <option value="single">Single</option>
+            <option value="double">Double</option>
+            <option value="open">Open (none)</option>
+          </select>
+        </label>
+        <label>Drawers
+          <select id="optDrawers"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select>
+        </label>
+        <label id="cornerVariantLabel" hidden>Corner installation
+          <select id="cornerVariant"><option id="cornerBaseOption" value="base" selected>Base</option><option id="cornerWallOption" value="wall">Wall</option></select>
+        </label>
+        <label class="chk"><input id="optCountertop" type="checkbox" checked> Add worktop</label>
+        <label class="chk" title="Installs the selected sink and faucet in a matching worktop cut-out"><input id="optSink" type="checkbox"> Sink</label>
+        <label id="sinkModelLabel" hidden>Sink model
+          <select id="sinkModel">
+            <option value="apron_ceramic" selected>Ceramic apron · responsive</option>
+            <option id="sinkQuartzOption" value="quartz_double_760">Double sink</option>
+          </select>
+          <span id="sinkModelHint" class="sink-model-hint">From 600 mm cabinet width</span>
+        </label>
+      </div>
+      <!-- Worktop settings live beside the worktop/sink ticks that switch them
+           on, instead of being buried in Construction & realism. -->
+      <div id="worktopOptions" class="construction-subpanel worktop-options" hidden>
+        <div class="adv-grid construction-grid">
+          <label>Worktop edge<select id="countertopProfile"><option value="square">Square eased</option><option value="bullnose" selected>Bullnose</option><option value="half_bullnose">Half bullnose</option><option value="bevel">Bevel</option><option value="ogee">Ogee</option></select></label>
+          <label>Worktop thickness<span class="number-unit"><input id="countertopThickness" type="number" min="10" max="100" step="1" value="20"><span class="project-unit">mm</span></span></label>
+          <label class="chk" title="Adds a matching worktop-material slab along the rear edge"><input id="optUpstand" type="checkbox"> Backsplash / upstand</label>
+          <label id="upstandHeightLabel" hidden>Upstand height<span class="number-unit"><input id="upstandHeight" type="number" min="30" max="600" step="1" value="100"><span class="project-unit">mm</span></span></label>
+          <label id="upstandThicknessLabel" hidden>Upstand thickness<span class="number-unit"><input id="upstandThickness" type="number" min="5" max="50" step="1" value="20"><span class="project-unit">mm</span></span></label>
+        </div>
+      </div>
+      <div id="finishPanelOptions" class="construction-subpanel finish-panel-options" hidden>
+        <div class="adv-subtitle">Side finishing panels <span>for exposed cabinet ends</span></div>
+        <div class="adv-grid construction-grid">
+          <label>Left side
+            <select id="leftSidePanel">
+              <option value="none" selected>None</option>
+              <option value="end">End panel</option>
+              <option value="cover">Cover panel</option>
+            </select>
+          </label>
+          <label>Right side
+            <select id="rightSidePanel">
+              <option value="none" selected>None</option>
+              <option value="end">End panel</option>
+              <option value="cover">Cover panel</option>
+            </select>
+          </label>
+          <label>Panel thickness<span class="number-unit"><input id="finishPanelThickness" type="number" min="10" max="40" step="1" value="19"><span class="project-unit">mm</span></span></label>
+        </div>
+        <p class="finishing-parts-hint">End panels finish the cabinet body above the toe kick. Cover panels run to the finished front and floor.</p>
+      </div>
+      <details id="customFinishDetails" class="builder-finish-details">
+        <summary>
+          <span>Finish &amp; hardware</span>
+          <span class="builder-finish-summary-meta">
+            <span id="customFinishMini" class="builder-finish-swatch" aria-hidden="true"></span>
+            <span id="customFinishName">matt white</span>
+            <span class="builder-finish-chevron" aria-hidden="true">&#9662;</span>
+          </span>
+        </summary>
+        <div id="customFinishSlot"></div>
+      </details>
+      <div id="baseStyleHint" class="base-style-hint" data-base="plinth"></div>
+      <div id="constructionDetailsHome" class="construction-details-home"></div>
+      <details id="constructionRealismDetails" class="construction-details">
+        <summary>Construction &amp; realism</summary>
+        <div class="adv-grid construction-grid">
+          <label>Panel thickness <span class="number-unit"><input id="panelThickness" type="number" min="12" max="30" step="1" value="18"><span class="project-unit">mm</span></span></label>
+          <label>Back thickness <span class="number-unit"><input id="backThickness" type="number" min="3" max="20" step="1" value="16"><span class="project-unit">mm</span></span></label>
+          <label>Front thickness <span class="number-unit"><input id="frontThickness" type="number" min="15" max="30" step="1" value="19"><span class="project-unit">mm</span></span></label>
+          <label>Front reveal <span class="number-unit"><input id="frontReveal" type="number" min="1" max="8" step="0.5" value="2"><span class="project-unit">mm</span></span></label>
+          <label>Visible edge radius <span class="number-unit"><input id="edgeRadius" type="number" min="0" max="5" step="0.1" value="0.8"><span class="project-unit">mm</span></span></label>
+          <label>Service void <span class="number-unit"><input id="serviceVoid" type="number" min="0" max="150" step="1" value="50"><span class="project-unit">mm</span></span></label>
+          <label title="Generic fit gap reserved when a cooktop is attached above an under-counter oven; verify the appliance manuals before installation.">Cooktop / oven fit gap <span class="number-unit"><input id="cooktopOvenGap" type="number" min="0" max="50" step="1" value="10"><span class="project-unit">mm</span></span></label>
+          <label>Hinge system<select id="hingeModel"><option value="soft_close_110" selected>Soft-close concealed · 110°</option><option value="wide_155">Wide-angle · 155°</option><option value="glass_110">Glass-door · 110°</option><option value="lift_up">Lift-up system</option></select></label>
+          <label>Drawer box<select id="drawerBoxType"><option value="timber" selected>Timber box</option><option value="metal">Metal box</option><option value="glass_sided">Metal + glass sides</option></select></label>
+          <label>Detail quality<select id="detailQuality"><option value="draft">Draft</option><option value="standard" selected>Standard</option><option value="ultra">Ultra</option></select></label>
+          <label>Base / toe-kick<select id="optBase"><option value="plinth" selected>Recessed plinth</option><option value="builtin">Built-in kick</option><option value="legs">Metal base</option><option value="island_base">Island base</option></select></label>
+          <label class="chk"><input id="plinthFeet" type="checkbox"> Adjustable plastic feet</label>
+        </div>
+      </details>
+      <details id="savePresetDetails" class="save-preset-details">
+        <summary>Save this design as a preset</summary>
+        <div class="save-name-row">
+          <label for="cSaveName">Preset name</label>
+          <input id="cSaveName" type="text" maxlength="40" class="save-name-input" placeholder="Preset name (optional)…">
+          <button id="cSave" class="savebtn" type="button">Save preset</button>
+        </div>
+      </details>
+      <div id="builderValidation" class="builder-validation" role="alert" tabindex="0" hidden></div>
+      <div class="builder-sticky-footer">
+        <div class="builder-action-summary">
+          <div>
+            <span class="builder-summary-label">Installed size</span>
+            <strong id="builderSizeSummary">60 × 88 × 61.9 cm</strong>
+          </div>
+          <span id="builderSizeBreakdown">Body 80 + plinth 8 · carcass 60 + front 1.9</span>
+        </div>
+        <div class="adv-actions">
+          <button id="cCreate" class="createbtn">Create &amp; place</button>
+          <button id="cLoad" class="linkbtn" disabled title="Load the selected cabinet&#39;s settings into this form">Edit selected</button>
+          <button id="cUpdate" class="createbtn" hidden disabled title="Rebuild the selected cabinet(s) with these settings">Update selected</button>
+          <!-- Shown only while a native kitchen cabinet is open here for editing. -->
+          <button id="cApplyToSet" class="createbtn" type="button" hidden
+                  title="Apply these settings back to the cabinet in the kitchen set">Update cabinet in kitchen set</button>
+          <button id="cCancelSetEdit" class="linkbtn" type="button" hidden
+                  title="Go back to Kitchen Settings without changing it">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <details id="settingsPanel" class="advanced settings-panel model-preferences" hidden>
+    <summary>Appearance &amp; model preferences</summary>
+    <div class="adv-section">
+      <div class="adv-title-row">
+        <div>
+          <div class="adv-title">General model settings</div>
+          <div class="island-intro">These apply to every cabinet you build and are remembered between sessions.</div>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <div class="settings-group-title">Appearance</div>
+        <label class="settings-row settings-select-row">
+          <span>
+            Theme
+            <span class="settings-hint">Use the computer theme automatically, or keep Kitchen Crafter light or dark.</span>
+          </span>
+          <select id="themePreference"><option value="system">System</option><option value="light" selected>Light</option><option value="dark">Dark</option></select>
+        </label>
+      </div>
+
+      <div class="settings-group">
+        <div class="settings-group-title">Performance</div>
+        <label class="settings-row settings-select-row">
+          <span>
+            Model detail
+            <span class="settings-hint">Lightweight omits hidden shelves, drawer boxes, runners and hinges from every newly built cabinet.</span>
+          </span>
+          <select id="modelDetail"><option value="lightweight" selected>Lightweight</option><option value="detailed">Detailed interiors</option></select>
+        </label>
+        <label class="settings-row settings-toggle-row">
+          <span>
+            Show appliance models
+            <span class="settings-hint">Turn this off to keep the oven, fridge and dishwasher openings visible without the appliance bodies.</span>
+          </span>
+          <input id="showApplianceModels" type="checkbox" checked>
+        </label>
+        <label hidden aria-hidden="true">
+          <input type="checkbox" id="hideInterior" checked>
+        </label>
+      </div>
+    </div>
+  </details>
+
+  <!-- Native viewport kitchen settings. The internal `auto` id is retained so
+       existing line-planner recipes and placed kitchens remain compatible. -->
+  <div id="autoBuilder" class="advanced auto-builder native-kitchen-settings" hidden>
+    <div class="auto-workspace">
+      <div class="auto-workspace-head">
+        <div class="auto-workspace-copy">
+          <h2 class="auto-page-title">Build kitchen from lines</h2>
+          <p class="auto-page-intro">Select your room lines in SketchUp, review the layout in the model, then generate the kitchen.</p>
+          <ol class="kitchen-steps" aria-label="Kitchen planning steps">
+            <li><strong>1. Select room lines</strong><span>Start the line preview, then highlight a straight run, L, U, G or galley.</span></li>
+            <li><strong>2. Preview layout</strong><span>Load the selection. Use Next layout to compare variations.</span></li>
+            <li><strong>3. Generate kitchen</strong><span>Build the layout shown in the SketchUp viewport.</span></li>
+          </ol>
+        </div>
+        <div class="auto-head-actions">
+          <button id="autoRegenerate" type="button" class="builder-utility" title="Try the next realistic layout variation">
+            <svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 5v6h-6"/></svg>
+            <span>Next layout</span>
+          </button>
+          <button id="autoUseRecommendation" type="button" class="builder-utility" hidden title="Discard cabinet-level edits and return to a generated recommendation">Reset recommendation</button>
+          <!-- Retired Configurator document actions remain as inert DOM
+               compatibility anchors for old callbacks and saved sessions. -->
+          <span class="native-settings-compat" hidden aria-hidden="true">
+            <button id="autoStartScratch" type="button">Start from scratch</button>
+            <button id="autoSaveConfig" type="button">Save configuration</button>
+            <button id="autoLoadConfig" type="button">Load configuration</button>
+          </span>
+        </div>
+      </div>
+
+      <div id="autoManualBanner" class="edit-mode-banner" hidden>
+        <div>
+          <strong>Edited kitchen</strong>
+          <span>This placed kitchen contains cabinet-level edits. The native viewport remains authoritative; reset only when you want a fresh generated recommendation from the same selected lines.</span>
+        </div>
+        <button id="autoUseRecommendationBanner" type="button" class="builder-utility">Reset recommendation</button>
+      </div>
+
+      <div class="auto-config-grid">
+        <section class="adv-section auto-settings-card">
+          <div class="auto-section-title">Line-based recommendation</div>
+          <div class="native-line-source">
+            <div class="native-line-source-copy">
+              <strong id="kitchenLineStep">Start by selecting room lines</strong>
+              <span>Lengths are measured from your selected lines. Left/Right tries layouts; Up/Down flips the line direction.</span>
+            </div>
+            <button id="kitchenSelectLines" class="builder-utility" type="button">Start line preview</button>
+            <div id="viewSelectedLineGroup" class="native-line-actions" role="group" aria-label="Selected SketchUp lines">
+              <button id="loadSelectedLines" class="builder-utility" type="button" title="Load the highlighted SketchUp lines into the native kitchen planner">Load selection</button>
+              <button id="viewFlipRoomSide" class="builder-utility" type="button" title="Cycle to the other coherent direction of the selected SketchUp lines" aria-pressed="false">Flip line direction</button>
+            </div>
+          </div>
+
+          <!-- Planner compatibility fields. They are populated exclusively
+               from selected SketchUp lines and are never user-editable. -->
+          <div class="native-settings-compat" hidden aria-hidden="true">
+            <label>Layout shape
+              <select id="autoShape">
+                <option value="straight" selected>Straight run</option>
+                <option value="l">L shape</option>
+                <option value="g">G shape with peninsula</option>
+                <option value="u">U shape</option>
+                <option value="galley">Galley</option>
+              </select>
+            </label>
+            <label><span id="autoRunLengthLabel">Run length</span>
+              <span class="number-unit"><input id="autoRunLength" type="number" min="180" max="1200" step="1" value="300"><span class="u">cm</span></span>
+            </label>
+            <label><span id="autoLegBLabel">Second run</span>
+              <span class="number-unit"><input id="autoLegB" type="number" min="0" max="1200" step="1" value="0"><span class="u">cm</span></span>
+            </label>
+            <label id="autoLegCField"><span id="autoLegCLabel">Third run</span>
+              <span class="number-unit"><input id="autoLegC" type="number" min="180" max="1200" step="1" value="260"><span class="u">cm</span></span>
+            </label>
+            <label id="autoPeninsulaField">Peninsula length
+              <span class="number-unit"><input id="autoPeninsulaLength" type="number" min="30" max="1200" step="1" value="100"><span class="u">cm</span></span>
+            </label>
+          </div>
+
+          <div class="adv-grid native-planner-settings">
+            <label class="settings-row settings-select-row native-planner-setting">
+              <span>Kitchen style
+                <span class="settings-hint">Sets the front style used by the native viewport and new line-based kitchens. Style is no longer changed by the arrow keys.</span>
+              </span>
+              <select id="autoKitchenStyle">
+                <option value="scandi" selected>Scandi</option>
+                <option value="smooth">Smooth</option>
+                <option value="shaker">Shaker</option>
+              </select>
+            </label>
+            <label class="settings-row settings-select-row native-planner-setting">
+              <span>Base storage fronts
+                <span class="settings-hint">Sets the default front arrangement for ordinary base storage in new line-based kitchens.</span>
+              </span>
+              <select id="autoBaseStorageFront">
+                <option value="drawers" selected>Drawers</option>
+                <option value="doors">Doors</option>
+                <option value="drawer_door">Doors with one top drawer</option>
+              </select>
+            </label>
+            <label class="settings-row settings-select-row native-planner-setting">
+              <span>Aisle guidance</span>
+              <select id="autoAisleProfile">
+                <option value="nkba_one" selected>Standard · one cook</option>
+                <option value="nkba_multiple">Standard · multiple cooks</option>
+                <option id="autoAisleEuropeanOption" value="european_metric">European metric aisle</option>
+              </select>
+            </label>
+            <label class="settings-row settings-select-row native-planner-setting">
+              <span>Fridge end</span>
+              <select id="autoFridgeSide"><option value="left">Left end</option><option value="right" selected>Right end</option></select>
+            </label>
+            <label class="settings-row settings-select-row native-planner-setting">
+              <span>Default refrigerator
+                <span class="settings-hint">Choose the catalog refrigerator used for new native-viewport kitchens. An opened kitchen keeps its saved refrigerator.</span>
+              </span>
+              <select id="autoFridgeModel">
+                <option value="integrated_fridge_freezer_540" selected>Integrated fridge/freezer · 60 cm</option>
+                <option value="integrated_fridge_freezer_1200">Double integrated fridge/freezer · 120 cm</option>
+                <option value="freestanding_fridge_836">Freestanding refrigerator · 83.6 cm</option>
+                <option value="top_freezer_700">460 L Top-Freezer Refrigerator · 70 cm</option>
+                <option value="bottom_freezer_595">330 L Grey Glass Bottom-Freezer Refrigerator · 59.5 cm</option>
+              </select>
+            </label>
+            <label class="settings-row settings-select-row native-planner-setting">
+              <span>L work-zone arrangement
+                <span class="settings-hint">Choose which work centres share the refrigerator wing. Auto lets Left/Right cycle every realistic arrangement that fits the selected lines.</span>
+              </span>
+              <select id="autoWorkZoneArrangement">
+                <option value="auto" selected>Auto · cycle every viable arrangement</option>
+                <option value="cold_wet">Refrigerator + sink · cooking opposite</option>
+                <option value="cold_hot">Refrigerator + cooking · sink opposite</option>
+                <option value="wet_hot">Sink + cooking · refrigerator opposite</option>
+                <option value="custom" hidden>Saved custom arrangement</option>
+              </select>
+            </label>
+            <label class="settings-row settings-select-row native-planner-setting">
+              <span>Main sink</span>
+              <select id="autoSinkSelection">
+                <option value="auto" selected>Auto · scale to cleanup run</option>
+                <option value="apron_ceramic">Single ceramic · 60 cm host</option>
+                <option value="quartz_double_760">Double bowl · 80 cm host</option>
+              </select>
+            </label>
+            <label class="settings-row settings-select-row native-planner-setting">
+              <span>Sink distance from fridge</span>
+              <select id="autoSinkGap"><option value="one_cabinet" selected>One cabinet between</option><option value="adjacent">Adjacent (compact)</option><option value="random">Vary by layout</option></select>
+            </label>
+            <label class="settings-row settings-select-row native-planner-setting">
+              <span>Add tall cabinet
+                <span class="settings-hint">Off by default. When enabled, a 60 cm tall unit uses the oven and microwave stack. The refrigerator is unaffected.</span>
+              </span>
+              <select id="autoTallCabinetPolicy">
+                <option value="omit" selected>No</option>
+                <option value="include">Yes</option>
+              </select>
+            </label>
+            <label class="native-settings-compat" hidden aria-hidden="true">Tall cabinet type
+              <select id="autoTallCabinetType"><option value="oven_micro" selected>Tall oven + microwave</option></select>
+            </label>
+            <!-- Compatibility carriers for placed kitchens and configuration
+                 files saved before the relationship-based control existed. -->
+            <label class="native-settings-compat" hidden aria-hidden="true">Sink location
+              <select id="autoSinkLeg"><option value="auto" selected>Auto · best cleanup zone</option><option value="long">Long run</option><option value="short">Short run</option></select>
+            </label>
+            <label class="native-settings-compat" hidden aria-hidden="true">Cooking location · L layouts
+              <select id="autoCookingLeg"><option value="auto" selected>Auto · vary useful layouts</option><option value="opposite_sink">Opposite the sink</option><option value="long">Long run</option><option value="short">Short run</option></select>
+            </label>
+            <label class="settings-row settings-select-row native-planner-setting">
+              <span>Cooking distance from sink</span>
+              <select id="autoOvenGap"><option value="one_cabinet" selected>At least one cabinet (required)</option></select>
+            </label>
+            <label class="settings-row settings-select-row native-planner-setting">
+              <span>Extractor above cooking</span>
+              <select id="autoHoodType"><option value="integrated" selected>Integrated hood cabinet</option><option value="exterior">Exterior wall-mounted hood</option></select>
+            </label>
+            <label class="settings-row settings-select-row native-planner-setting">
+              <span>Dishwasher</span>
+              <select id="autoDishwasherPolicy"><option value="auto" selected>Auto · include when the run fits</option><option value="include">Always include</option><option value="omit">Do not include</option></select>
+            </label>
+            <label class="settings-row settings-select-row native-planner-setting">
+              <span>L-layout priority</span>
+              <select id="autoLayoutPriority"><option value="balanced" selected>Balanced</option><option value="prep">Wider preparation landing</option><option value="storage">Compact landing · more storage bays</option></select>
+            </label>
+            <label class="settings-row settings-select-row native-planner-setting">
+              <span>Blind wall-corner door</span>
+              <select id="autoCornerAccess"><option value="auto" selected>Auto · vary 30 / 40 cm</option><option value="300">30 cm opening</option><option value="400">40 cm opening</option></select>
+            </label>
+            <label id="autoSeedField" hidden>Variation seed
+              <input id="autoSeed" type="number" min="-2147483647" max="2147483647" step="1" value="1">
+            </label>
+          </div>
+          <div class="builder-action-summary auto-summary-card">
+            <div>
+              <span class="builder-summary-label">Native layout</span>
+              <strong id="autoSummary">Select kitchen lines in SketchUp</strong>
+            </div>
+            <span id="autoPlanStatus" class="auto-plan-status">Waiting for supported SketchUp lines…</span>
+          </div>
+
+          <!-- Archived free-placement controls are not part of the native-only
+               workflow, but their ids remain hidden so legacy file callbacks
+               fail safely instead of dereferencing missing controls. -->
+          <div id="freeformPanel" class="freeform-panel native-settings-compat" hidden aria-hidden="true">
+            <p id="freeformUnitCopy" class="freeform-copy"></p>
+            <select id="freeformShape"><option value="straight">Straight run</option><option value="l">L shape</option><option value="u">U shape</option><option value="galley">Galley</option><option value="g">G shape</option></select>
+            <span id="freeformBackLabel">Back run</span><input id="freeformBackRun" type="number" min="180">
+            <span id="freeformLegLabel">L leg</span><span id="freeformLegField"><input id="freeformLeg" type="number" min="0"></span>
+            <span id="freeformRightLabel">Right arm</span><span id="freeformRightField"><input id="freeformRightArm" type="number" min="0"></span>
+            <span id="freeformPeninsulaField"><input id="freeformPeninsula" type="number" min="0"></span>
+            <button id="freeformApplyShape" type="button">Apply shape</button>
+            <button id="freeformClear" type="button">Clear placed cabinets</button>
+            <span id="freeformStatus"></span>
+          </div>
+        </section>
+      </div>
+
+      <div id="autoValidation" class="builder-validation" role="alert" hidden></div>
+      <div class="adv-actions auto-actions">
+        <button id="autoCreate" class="createbtn" type="button" disabled>Generate kitchen from selected lines</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Island builder: a managed row of base cabinets under one worktop. -->
+  <section id="kitchenSets" class="kc-content kc-sets-page" hidden>
+    <div class="kc-sets-toolbar">
+      <label>Style <select id="setsStyle" aria-label="Kitchen set style"></select></label>
+      <button id="setsAppearance" class="kc-secondary" type="button">Appearance</button>
+    </div>
+    <div id="setsCatalog">
+      <div class="kc-sets-heading"><div class="kc-sets-heading-row"><h2>Kitchen sets</h2><button id="setsNew" class="kc-secondary" type="button">+ New set</button></div><p id="setsCatalogIntro">Ready-to-place kitchen starters. Select a layout to adjust its cabinets.</p></div>
+      <div id="setsGrid" class="kc-sets-grid" aria-label="Kitchen set catalog"><p>Loading kitchen sets…</p></div>
+    </div>
+    <div id="setsEditor" hidden>
+      <div class="kc-sets-editor-heading"><button id="setsBack" class="kc-secondary" type="button">&#8249; All sets</button><h2 id="setsName"></h2></div>
+      <div class="kc-sets-save-row"><label>Set name<input id="setsSaveName" type="text" maxlength="80" autocomplete="off" required></label><button id="setsSave" class="kc-secondary" type="button">Save set</button><button id="setsSaveCopy" class="kc-secondary" type="button">Save a copy</button></div>
+      <div id="setsDiagram" class="kc-sets-diagram" aria-label="Schematic top view"></div>
+      <p id="setsDimensions" class="kc-sets-dimensions" aria-live="polite"></p>
+      <div class="kc-sets-options">
+        <label>Shape<select id="setsShape"><option value="straight">Straight</option><option value="l">L-shaped</option></select></label>
+        <label>Upper fronts<select id="setsUpperDesign"><option value="closed">Closed cabinets</option><option value="glass">Glazed cabinets</option></select></label>
+        <label>Orientation<select id="setsRotation"><option value="0">Original</option><option value="180">Rotate 180°</option></select></label>
+        <label id="setsCornerField">Corner<select id="setsCorner"><option value="blind">Catalog blind corner</option></select></label>
+        <p class="kc-sets-note">Upper cabinets are included. Each cooktop receives an integrated hood.</p>
+      </div>
+      <p id="setsCornerNote" class="kc-sets-note"></p>
+      <details class="kc-sets-upper-details" open><summary>Upper cabinet lineup</summary><div id="setsUpperRows"></div></details>
+      <details class="kc-sets-upper-details" open><summary>Practical fit notes</summary><ul id="setsPlanningNotes"></ul></details>
+      <div id="setsRows"></div>
+      <p class="kc-sets-note">Add, remove or reorder cabinets, or change a run length to fit its storage widths. Appliance slots stay 600 mm. L runs are listed from corner to free end. Save a copy to keep another version.</p>
+      <button id="setsReset" class="kc-secondary" type="button">Reset this set</button>
+    </div>
+    <div id="setsError" class="builder-validation" role="alert" hidden></div>
+  </section>
+  <footer id="setsFooter" class="kc-compact-footer" hidden>
+    <div class="kc-footer-meta"><strong id="setsFooterName">Choose a kitchen set</strong><span id="setsStatus" role="status" aria-live="polite">Select a layout to begin</span></div>
+    <div class="kc-footer-actions"><button id="setsDraw" class="kc-footer-secondary" type="button" aria-pressed="false" disabled>Draw set</button><button id="setsPlace" class="kc-footer-primary" type="button" disabled>Create &amp; place</button></div>
+  </footer>
+
+  <div id="islandBuilder" class="advanced island-builder" hidden>
+    <div class="adv-section">
+      <div class="adv-title-row">
+        <div>
+          <div class="adv-title">Create a kitchen island</div>
+          <div class="island-intro">Configure the cabinet modules first; the countertop length follows their combined width. Countertop and waterfall dimensions are shown below.</div>
+        </div>
+      </div>
+
+      <div id="islandEditModeBanner" class="edit-mode-banner" hidden>
+        <div>
+          <strong id="islandEditModeTitle">Editing selected island</strong>
+          <span id="islandEditModeDetail"></span>
+        </div>
+        <button id="cancelIslandEditMode" type="button" class="builder-utility">Exit edit mode</button>
+      </div>
+
+      <div class="adv-grid island-dimensions">
+        <label class="island-name-field">Name
+          <input id="islandName" type="text" maxlength="60" value="Kitchen Island">
+        </label>
+        <label>Body height
+          <span class="number-unit"><input id="islandBodyHeight" data-island-key="body_height" type="number" min="30" max="240" step="0.1" value="80"><span class="u">cm</span></span>
+        </label>
+        <label>Plinth (toe kick)
+          <span class="number-unit"><input id="islandPlinth" data-island-key="plinth_h" type="number" min="0" max="30" step="0.1" value="8"><span class="u">cm</span></span>
+        </label>
+        <label>Cabinet depth
+          <span class="number-unit"><input id="islandCabinetDepth" data-island-key="cabinet_depth" type="number" min="30" max="90" step="0.1" value="60"><span class="u">cm</span></span>
+        </label>
+        <label>Countertop depth
+          <span class="number-unit"><input id="islandWorktopDepth" data-island-key="worktop_depth" type="number" min="40" max="150" step="0.1" value="90"><span class="u">cm</span></span>
+        </label>
+        <label>Countertop thickness
+          <span class="number-unit"><input id="islandWorktopThickness" data-island-key="worktop_thickness" type="number" min="1" max="10" step="0.1" value="2"><span class="u">cm</span></span>
+        </label>
+        <label>Waterfall edge
+          <select id="islandWaterfall">
+            <option value="none">None</option>
+            <option value="left">Left side</option>
+            <option value="right">Right side</option>
+            <option value="both" selected>Both sides</option>
+          </select>
+        </label>
+        <label title="Vertical panel height; a full-height return runs from the finished floor to the underside of the countertop.">Waterfall height
+          <span class="number-unit"><input id="islandWaterfallHeight" data-island-key="waterfall_height" type="number" min="0.1" max="270" step="0.1" value="88"><span class="u">cm</span></span>
+        </label>
+        <label>Cabinet-side overhang
+          <span class="number-unit"><input id="islandFrontOverhang" data-island-key="front_overhang" type="number" min="0" max="30" step="0.1" value="2"><span class="u">cm</span></span>
+        </label>
+        <label>Left overhang
+          <span class="number-unit"><input id="islandLeftOverhang" data-island-key="left_overhang" type="number" min="0" max="30" step="0.1" value="0"><span class="u">cm</span></span>
+        </label>
+        <label>Right overhang
+          <span class="number-unit"><input id="islandRightOverhang" data-island-key="right_overhang" type="number" min="0" max="30" step="0.1" value="0"><span class="u">cm</span></span>
+        </label>
+        <label class="chk island-lamps-field" title="Hang pendant lamps above the island when its span and the 3 m ceiling leave enough clearance.">
+          <input id="islandLamps" type="checkbox">
+          <span>Pendant lamps<span id="islandLampCount" class="island-lamp-count"></span></span>
+        </label>
+      </div>
+
+      <div id="islandConstructionIntro" class="island-construction-intro">
+        Construction &amp; realism below applies to every island module. Choose the island's recessed plinth, metal base, or warm-white Island base here; countertop thickness and waterfall dimensions stay controlled above.
+      </div>
+      <div id="islandConstructionDetailsSlot" class="island-construction-details-slot"></div>
+
+      <div class="island-module-section">
+        <div class="row-editor-hdr island-module-header">
+          <div>
+            <span class="row-editor-title">Cabinet lineup</span>
+            <span id="islandModuleCount" class="row-avail">4 cabinets</span>
+          </div>
+          <button id="islandAddModule" type="button" class="row-add-btn">+ Add cabinet</button>
+        </div>
+        <div id="islandModuleList" class="island-module-list" aria-label="Island cabinet lineup"></div>
+        <div class="island-lineup-note">Widths are authoritative. Changing, adding, removing, or reordering a cabinet rebuilds the island without stretching any module.</div>
+      </div>
+
+      <details id="islandFinishDetails" class="builder-finish-details">
+        <summary>
+          <span>Finish &amp; hardware</span>
+          <span class="builder-finish-summary-meta">
+            <span id="islandFinishMini" class="builder-finish-swatch" aria-hidden="true"></span>
+            <span id="islandFinishName">matt white</span>
+            <span class="builder-finish-chevron" aria-hidden="true">&#9662;</span>
+          </span>
+        </summary>
+        <div id="islandFinishSlot"></div>
+      </details>
+
+      <div id="islandValidation" class="builder-validation" role="alert" tabindex="0" hidden></div>
+      <div class="island-surface-dimensions" aria-live="polite">
+        <span class="builder-summary-label">Countertop / waterfall dimensions</span>
+        <strong id="islandSurfaceDimensions">Countertop 244 &times; 90 &times; 2 cm &middot; waterfall: left + right</strong>
+      </div>
+
+      <div class="builder-sticky-footer">
+        <div class="builder-action-summary island-summary">
+          <div>
+            <span class="builder-summary-label">Cabinet span</span>
+            <strong id="islandCabinetSpan">240 cm</strong>
+          </div>
+          <div>
+            <span class="builder-summary-label">Countertop length</span>
+            <strong id="islandWorktopSpan">240 cm</strong>
+          </div>
+          <span id="islandSizeBreakdown">4 cabinets &middot; body 80 + plinth 8 &middot; countertop 90 deep</span>
+        </div>
+        <div class="adv-actions">
+          <button id="islandCreate" class="createbtn" type="button">Create &amp; place</button>
+          <button id="islandUpdate" class="createbtn" type="button" hidden disabled title="Rebuild the selected island(s) with these settings">Update selected</button>
+          <button id="islandReset" type="button" class="builder-utility island-reset" title="Reset this draft to four 60 cm cabinets; Undo is available afterward">Reset to 60 / 60 / 60 / 60</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <main id="grid" class="grid" aria-live="polite">
+    <div id="empty" class="empty">Loading cabinets&hellip;</div>
+  </main>
+
+  <footer id="kcCompactFooter" class="kc-compact-footer" hidden aria-live="polite">
+    <div class="kc-footer-meta">
+      <strong id="kcFooterCardName">Select a cabinet</strong>
+      <span><i id="kcFooterSwatch" aria-hidden="true"></i><span id="kcFooterFinish">Natural oak</span></span>
+    </div>
+    <div class="kc-footer-actions">
+      <button id="kcFooterEdit" class="kc-footer-secondary" type="button">Edit</button>
+      <button id="kcFooterPlace" class="kc-footer-primary" type="button">Place cabinet <span aria-hidden="true">&#8594;</span></button>
+    </div>
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+  <!-- Live progress for "Generate Card Images". Driven from Ruby via
+       CM.thumbProgress; hidden until a run starts. -->
+  <div id="thumbProgress" class="thumbprog" role="status" aria-live="polite" hidden>
+    <div class="thumbprog-row">
+      <span class="thumbprog-title">Generating card images</span>
+      <span id="thumbProgressCount" class="thumbprog-count">0 / 0</span>
+    </div>
+    <div class="thumbprog-track"><div id="thumbProgressFill" class="thumbprog-fill"></div></div>
+    <div id="thumbProgressLabel" class="thumbprog-label"></div>
+  </div>
+</div><!-- /#app-column -->
+
+  <!-- Shared 3D preview for the original Catalog, Custom, and Island
+       workflows. Settings/native-kitchen mode hides this pane completely. -->
+  <div id="viewpane">
+    <button id="pane-toggle-btn" type="button" title="Toggle 3D preview" aria-label="Toggle 3D preview">
+      <svg class="pane-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none"
+           stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m12 2 10 5v10l-10 5L2 17V7zm0 10L2 7m10 5 10-5M12 12v10M7 4.5l10 5v5l-5 2.5"/>
+      </svg>
+      <span class="preview-strip-label">3D preview</span>
+    </button>
+    <button id="kcViewerExpand" type="button" aria-label="Expand 3D viewer" aria-pressed="false">
+      <svg class="kc-viewer-expand-icon" viewBox="0 0 24 24" aria-hidden="true">
+        <path class="kc-expand-plus" d="M12 4v16M4 12h16"/>
+        <path class="kc-expand-minus" d="M5 12h14"/>
+      </svg>
+      <span>Expand</span>
+    </button>
+    <canvas id="glcanvas" role="img" aria-label="3D cabinet preview" tabindex="-1"></canvas>
+
+    <div id="viewloading" class="viewloading" role="status" aria-live="polite" hidden>
+      <span class="viewloading-spinner" aria-hidden="true"></span> Updating preview…
+    </div>
+    <div class="viewhint">drag to orbit &middot; scroll to zoom &middot; double-click to re-fit</div>
+
+    <!-- Asked when a cabinet will not fit the run it was dropped on. An in-pane
+         prompt, not window.confirm(): a native modal inside a SketchUp
+         HtmlDialog blocks the dialog's own message loop. -->
+    <div id="dmExtendPrompt" class="dm-extend-prompt" role="alertdialog" aria-modal="true"
+         aria-labelledby="dmExtendTitle" aria-describedby="dmExtendText dmExtendNote" hidden>
+      <div class="dm-extend-card">
+        <div class="dm-extend-heading">
+          <span class="dm-extend-icon" aria-hidden="true">!</span>
+          <div>
+            <div class="dm-extend-kicker">Space check</div>
+            <h2 id="dmExtendTitle" class="dm-extend-title">More room needed</h2>
+          </div>
+        </div>
+        <p id="dmExtendText" class="dm-extend-text"></p>
+        <div class="dm-extend-facts" aria-label="Space details">
+          <div class="dm-extend-fact">
+            <span>Space needed</span>
+            <strong id="dmExtendShortfall">—</strong>
+          </div>
+          <div class="dm-extend-fact">
+            <span>Line extension</span>
+            <strong id="dmExtendExtension">—</strong>
+          </div>
+        </div>
+        <p id="dmExtendNote" class="dm-extend-note"></p>
+        <div class="dm-extend-actions">
+          <button id="dmExtendNo" type="button" class="builder-utility">Cancel</button>
+          <button id="dmExtendYes" type="button" class="createbtn">Extend line</button>
+        </div>
+      </div>
+    </div>
+    <!-- Drag-time fit hint. Rides beside the cursor while a cabinet is being
+         dragged in and the run has no room left, so the shortfall is visible AT
+         the cabinet before the drop. Never interactive: a native drag owns the
+         pointer, so the drop itself is the action and the note says so. -->
+    <div id="dmFitHint" class="dm-fit-hint" role="status" aria-live="polite" hidden>
+      <div id="dmFitHintText" class="dm-fit-hint-text"></div>
+      <div id="dmFitHintNote" class="dm-fit-hint-note"></div>
+    </div>
+    <!-- Viewer-only top overlay for the original Catalog, Custom, and Island
+         preview workflows. Native kitchen Settings never exposes this pane. -->
+    <div class="viewtopbar">
+      <div id="viewdims" class="viewdims"></div>
+      <!-- One horizontal toolbar. Labelled view buttons keep their own width so
+           they remain readable when the pane is narrow. -->
+      <div class="viewctl">
+        <div class="viewctl-group viewctl-icons" role="group" aria-label="Undo and redo">
+          <button id="dmUndo" type="button" title="Undo (Ctrl+Z)" disabled>&#8630;</button>
+          <button id="dmRedo" type="button" title="Redo (Ctrl+Y)" disabled>&#8631;</button>
+        </div>
+        <div class="viewctl-group viewctl-views" role="group" aria-label="Standard views">
+          <button id="viewFront" type="button" title="Front elevation — camera locked square on" aria-pressed="false">Front</button>
+          <button id="view3d" type="button" class="active" title="3D view — free orbit" aria-pressed="true">3D</button>
+        </div>
+        <div class="viewctl-group viewctl-icons" role="group" aria-label="Reset view">
+          <button id="glreset" title="Reset view" type="button">&#8962;</button>
+        </div>
+        <label id="dimToggleWrap" class="viewctl-check" title="Show cabinet, countertop, and waterfall sizes in the preview">
+          <input type="checkbox" id="dimToggle">
+          <span>Dimensions</span>
+        </label>
+      </div>
+    </div>
+
+    <!-- Selected-cabinet inspector. Replaces the old lineup list: the same
+         exact-width entry and actions, for the one cabinet you are looking at,
+         instead of a column of every cabinet in the run. -->
+    <div id="dmInspector" class="dm-inspector" hidden>
+      <span id="dmInspId" class="dm-insp-id"></span>
+      <span id="dmInspKind" class="dm-insp-kind"></span>
+      <!-- Size is reported here, not edited here. The W/H/D spinners this
+           inspector used to carry made the preview a resizing tool on top of a
+           selection tool; resizing now lives in the Custom builder behind Edit.
+           dmRenderInspector() guards every field, so removing them is safe. -->
+      <span id="dmInspSize" class="dm-insp-size"></span>
+      <label id="dmInspApplianceWrap" class="dm-insp-appliance" hidden>Appliance
+        <select id="dmInspAppliance" aria-label="Selected oven appliance">
+          <option value="generic_oven_600">Standard built-in oven</option>
+          <option value="built_in_combi_microwave_595">Built-In 44 L combi microwave</option>
+        </select>
+      </label>
+      <span id="dmInspNote" class="dm-insp-note"></span>
+      <span class="dm-insp-actions">
+        <button id="dmInspReplace" type="button">Replace</button>
+        <button id="dmInspEdit" type="button">Edit</button>
+        <button id="dmInspRemove" type="button" class="danger">Remove</button>
+      </span>
+    </div>
+    <!-- Drafting-style SVG dimensions are positioned over the canvas; the
+         layer remains pointer-transparent so orbiting still works underneath. -->
+    <div id="dimLayer" class="dim-layer" aria-hidden="true"></div>
+
+    <div id="dmValuePrompt" class="dm-value-prompt" role="dialog" aria-modal="true" hidden>
+      <div id="dmValuePromptText" class="dm-value-prompt-text"></div>
+      <input id="dmValuePromptInput" class="dm-value-prompt-input" type="text">
+      <div class="dm-value-prompt-actions">
+        <button id="dmValuePromptNo" type="button" class="builder-utility">Cancel</button>
+        <button id="dmValuePromptYes" type="button" class="createbtn">Apply</button>
+      </div>
+    </div>
+  </div>
+
+    <script src="freeform_scene.js?v=1.0.3-b330"></script>
+    <script>
+      /* The shared preview occupies a row below the permanent header. */
+      (function () {
+        var pane = document.getElementById("viewpane");
+        var column = document.getElementById("app-column");
+        var topbar = document.querySelector(".topbar");
+        if (column && topbar && pane) {
+          column.insertBefore(pane, topbar.nextSibling);
+        }
+      }());
+    </script>
+<script src="app.js?v=1.0.3-b330"></script>
+<script src="compact_builders.js?v=1.0.3-b330"></script>
+<script src="compact_plan.js?v=1.0.3-b330"></script>
+<script src="compact_ui.js?v=1.0.3-b330"></script>
+<link rel="stylesheet" href="kitchen_sets.css?v=1.0.3-b330">
+<script src="kitchen_sets.js?v=1.0.3-b330"></script>
+<link rel="stylesheet" href="length_inputs.css?v=1.0.3-b330">
+<script src="length_inputs.js?v=1.0.3-b330"></script>
+</body>
+</html>

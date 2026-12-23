@@ -1,0 +1,7 @@
+/* Export workflow refinements, layered over the shared export theme. */
+.issue-status-label { margin-top:10px; }
+.sticky-actions > .export-actions { grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); }
+.sticky-actions > .export-actions button:last-child { grid-column:auto; }
+#previewBtn { width:100%; padding:10px; }
+#previewFrame[hidden] { display:none; }
+.preview-empty { padding:32px; text-align:center; line-height:1.5; }

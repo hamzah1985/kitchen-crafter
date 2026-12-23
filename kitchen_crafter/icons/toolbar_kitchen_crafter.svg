@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">Kitchen Crafter</title>
+  <desc id="desc">Kitchen Crafter monogram on a transparent toolbar canvas.</desc>
+
+  <!-- Kitchen Crafter toolbar icon.
+
+       Deliberately NO background tile. logo.svg fills its whole square with a
+       cream rounded rect, which is correct for the dialog header but wrong on a
+       toolbar: a solid background fights SketchUp's own hover/pressed states and
+       makes the button read as disabled. Extension Warehouse review flags it.
+       This variant is the same monogram on transparency. -->
+
+  <g fill="none" stroke="#222222" stroke-linecap="round" stroke-linejoin="round" stroke-width="22">
+    <path d="M84 46 L84 210"/>
+    <path d="M84 131 L180 46"/>
+    <path d="M84 131 L180 210"/>
+  </g>
+
+  <circle cx="84" cy="131" r="11" fill="#222222"/>
+
+  <!-- Gold accent bar, matching the product mark -->
+  <rect x="46" y="156" width="164" height="16" rx="8" fill="#bda25a"/>
+</svg>

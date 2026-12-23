@@ -1,0 +1,270 @@
+/* The approved compact mockup's measurements and icon language, connected to
+   the production controls. The HtmlDialog itself supplies the outer window. */
+:root{--kc-accent:#286247;--kc-accent-soft:#e6f0e9;--kc-accent-border:#a9c8b5;--kc-on-accent:#fff;--kc-ink:#292d2b;--kc-muted:#737873;--kc-line:#e1e4df;--kc-paper:#fff;--kc-soft:#f5f6f3;--kc-field:#fff}
+:root[data-theme=dark]{--kc-ink:#e6e7e3;--kc-muted:#a0a798;--kc-line:#40453c;--kc-paper:#282d26;--kc-soft:#31372d;--kc-field:#30362c;--kc-accent:#9dd5b6;--kc-accent-soft:#294737;--kc-accent-border:#547b64;--kc-on-accent:#192c21}
+body.kc-compact-ui{--accent:var(--kc-accent);--accent-soft:var(--kc-accent-soft);--ink:var(--kc-ink);--muted:var(--kc-muted);--line:var(--kc-line);--paper:var(--kc-paper);--soft:var(--kc-soft);--field:var(--kc-field);margin:0;display:block;min-width:0;min-height:0;overflow:hidden;background:var(--paper);color:var(--ink);font:13px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:normal}
+body.kc-compact-ui *{box-sizing:border-box}
+body.kc-compact-ui [hidden],body.kc-compact-ui .kc-control-vault{display:none!important}
+body.kc-compact-ui button,body.kc-compact-ui input,body.kc-compact-ui select,body.kc-compact-ui textarea{font-family:inherit;color:inherit}
+body.kc-compact-ui button{cursor:pointer;box-shadow:none;line-height:normal;text-transform:none;letter-spacing:normal}
+body.kc-compact-ui button:disabled{cursor:default;opacity:.42}
+body.kc-compact-ui button:focus-visible,body.kc-compact-ui input:focus-visible,body.kc-compact-ui select:focus-visible,body.kc-compact-ui summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+body.kc-compact-ui svg{display:block}body.kc-compact-ui button svg{pointer-events:none}
+body.kc-compact-ui .kc-ic,body.kc-compact-ui .ui-icon,body.kc-compact-ui .kc-search-icon,body.kc-compact-ui .kc-bookmark-icon,body.kc-compact-ui .kc-line-icon{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+body.kc-compact-ui #app-column{position:relative;display:flex;flex-direction:column;width:100%;height:100vh;min-width:0;min-height:0;overflow:hidden;background:var(--paper);border:0}
+body.kc-compact-ui .kc-windowbar{position:relative;display:flex;align-items:center;justify-content:center;flex:0 0 27px;height:27px;min-height:27px;border-bottom:1px solid var(--line);background:var(--soft);color:var(--muted);font-size:12px;letter-spacing:.02em}
+body.kc-compact-ui .kc-windowbar>span{opacity:.8}.kc-window-dots{position:absolute;left:12px;display:flex;gap:5px}.kc-window-dots i{display:block;width:7px;height:7px;border-radius:50%;background:#d0d4cb}
+/* HtmlDialog supplies the native title bar; do not draw a second one inside the panel. */
+body.kc-compact-ui .kc-windowbar{display:none}
+body.kc-compact-ui .topbar{position:relative;top:auto;display:flex;flex:0 0 auto;flex-direction:column;width:100%;min-width:0;min-height:0;margin:0;padding:0;overflow:visible;border:0;background:var(--paper);z-index:4}
+body.kc-compact-ui #count,body.kc-compact-ui #aboutBtn{display:none}
+body.kc-compact-ui .kc-iconbtn{display:inline-flex;align-items:center;justify-content:center;flex:0 0 28px;width:28px;height:28px;min-height:0;padding:0;border:0;border-radius:5px;background:none;color:var(--muted)}
+body.kc-compact-ui .kc-iconbtn:hover{background:var(--soft);color:var(--ink)}
+body.kc-compact-ui .kc-topbar-actions{display:flex;align-items:center;align-self:stretch;flex:none;gap:3px;padding-left:2px}
+body.kc-compact-ui .kc-topbar-actions .kc-iconbtn{flex:0 0 26px;width:26px;height:26px}
+body.kc-compact-ui .workflow-tabs-wrap{display:flex;align-items:stretch;gap:3px;flex:0 0 42px;height:42px;min-height:42px;padding:0 7px;border-bottom:1px solid var(--line);background:var(--paper)}
+/* Window Crafter's segmented row: five bordered chips, the active one
+   carrying the green tone. Text only — icon plus label cannot fit five chips
+   and the panel actions at the dialog's 340px minimum width. */
+body.kc-compact-ui .workflow-tabs{display:flex;display:grid;grid-template-columns:1.2fr .8fr 1.2fr 1fr .8fr;align-self:center;align-items:center;width:100%;min-width:0;gap:3px;margin:0;padding:0;overflow:hidden;border:0;background:none}
+body.kc-compact-ui .workflow-tabs .workflow-tab{position:relative;display:flex;align-items:center;justify-content:center;min-width:0;height:30px;padding:0 4px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--muted);font-size:12px;font-weight:400;white-space:nowrap}
+body.kc-compact-ui .workflow-tabs .workflow-tab:hover{color:var(--accent);border-color:var(--kc-accent-border);background:var(--accent-soft)}
+body.kc-compact-ui .workflow-tabs .workflow-tab.active{color:var(--accent);border-color:var(--kc-accent-border);background:var(--accent-soft);font-weight:600;box-shadow:none}
+/* style.css draws a brand underline for the active tab; the chip fill is the
+   compact selection cue instead. */
+body.kc-compact-ui .workflow-tab.active:after{display:none}
+body.kc-compact-ui .workflow-tabs-arrow,body.kc-compact-ui .dimbar,body.kc-compact-ui #settingsPanel{display:none!important}
+body.kc-compact-ui #finishbar,body.kc-compact-ui #notesbar{display:none}
+body.kc-compact-ui .kc-content,body.kc-compact-ui #advanced,body.kc-compact-ui #islandBuilder,body.kc-compact-ui #autoBuilder{order:4;flex:1;min-height:0;width:100%;overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:#d2d6cd transparent;position:relative;border:0;border-radius:0;box-shadow:none;background:var(--paper);margin:0;padding:0}
+body.kc-compact-ui .kc-catalog-page,body.kc-compact-ui .kc-page{padding:17px 17px 20px}
+body.kc-compact-ui .kc-catalog-heading{display:none}
+body.kc-compact-ui #catalogTools{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:0 0 12px;padding:0;border:0;min-height:34px;min-width:0}
+body.kc-compact-ui .catalog-saved-toggle,body.kc-compact-ui .kc-filter-button{position:relative;height:34px;min-width:34px;width:34px;flex:none;padding:0;margin:0;border:1px solid var(--line);border-radius:6px;display:flex;align-items:center;justify-content:center;color:var(--muted);background:transparent;cursor:pointer}
+body.kc-compact-ui .catalog-saved-toggle>span{display:none}body.kc-compact-ui .catalog-saved-toggle>input{position:absolute;opacity:0;width:100%;height:100%;inset:0;margin:0;cursor:pointer}
+body.kc-compact-ui .catalog-saved-toggle:focus-within{outline:2px solid var(--accent);outline-offset:3px}
+body.kc-compact-ui .catalog-saved-toggle.is-active{color:var(--accent);background:var(--accent-soft);border-color:var(--kc-accent-border)}
+body.kc-compact-ui .catalog-draw-toggle .kc-pencil-icon{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round;flex:none}
+body.kc-compact-ui .catalog-draw-toggle .kc-pencil-tip{fill:currentColor;stroke:none;opacity:.15}
+body.kc-compact-ui #categories{display:flex;gap:3px;align-items:center;width:100%;min-height:0;margin:0 0 16px;padding:0;overflow-x:auto;border:0;border-radius:0;background:none}
+body.kc-compact-ui #categories button{flex:none;padding:5px 8px;height:auto;min-height:0;font-size:12px;font-weight:400;color:var(--muted);border:0;border-radius:5px;white-space:nowrap;background:none;line-height:normal}
+body.kc-compact-ui #categories button.active{background:var(--accent-soft);color:var(--accent);font-weight:600}
+body.kc-compact-ui #grid{display:flex;flex-wrap:wrap;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-content:start;gap:9px;margin:0;padding:0;width:100%;overflow:visible;background:none}
+body.kc-compact-ui .card{flex:0 0 calc(33.333% - 6px);min-width:0;padding:0;position:relative;text-align:left;border:1px solid var(--line);border-radius:7px;overflow:hidden;background:var(--paper);box-shadow:none;transform:none}
+body.kc-compact-ui .card:hover{border-color:#b1b8a8;box-shadow:none;transform:none}
+body.kc-compact-ui .card.selected{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+/* Card art is square. The source PNGs are already 512×512; the old 76px
+   strip made every cabinet look tiny and left most of the card width unused. */
+body.kc-compact-ui .thumb{height:auto;min-height:96px;width:100%;aspect-ratio:1 / 1;background:var(--soft);display:flex;align-items:center;justify-content:center;border:0;position:relative;overflow:hidden}
+body.kc-compact-ui .thumb>svg,body.kc-compact-ui .thumb .silh{width:100%;height:100%;padding:10px;display:block}
+body.kc-compact-ui .thumb img{height:100%;width:100%;object-fit:contain;mix-blend-mode:multiply}
+body.kc-compact-ui .thumb[role="button"]:focus,body.kc-compact-ui .thumb[role="button"]:focus-visible{outline:none}
+body.kc-compact-ui .meta{padding:9px 10px 10px;gap:0;display:block;color:var(--ink)}
+body.kc-compact-ui .meta .name{font-size:12px;font-weight:600;min-height:0;max-height:none;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:normal}
+body.kc-compact-ui .meta .dims{display:block;font-size:12px;color:var(--muted);margin-top:5px;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:normal}
+body.kc-compact-ui .meta .badge,body.kc-compact-ui .meta .cavity-note,body.kc-compact-ui .cat-hdr,body.kc-compact-ui .card-actions{display:none}
+body.kc-compact-ui .kc-selected-dot{position:absolute;top:7px;right:7px;color:#fff;background:var(--accent);width:16px;height:16px;border-radius:50%;display:none;align-items:center;justify-content:center;font-size:12px;pointer-events:none}
+body.kc-compact-ui .card.selected .kc-selected-dot{display:flex}
+body.kc-compact-ui .kc-catalog-prompt{display:flex;align-items:center;gap:10px;width:100%;margin:14px 0 0;padding:13px 0 0;border:0;border-top:1px solid var(--line);border-radius:0;background:none;box-shadow:none;color:var(--ink);cursor:pointer}
+body.kc-compact-ui .kc-catalog-prompt:before{display:none}body.kc-compact-ui .kc-catalog-prompt>.kc-line-icon{color:var(--accent);width:19px;height:19px}
+body.kc-compact-ui .kc-catalog-prompt>div{flex:1}body.kc-compact-ui .kc-catalog-prompt h2{display:block;font-size:12px;font-weight:550;margin:0;color:var(--ink);line-height:normal}
+body.kc-compact-ui .kc-catalog-prompt p{font-size:12px;color:var(--muted);margin:4px 0 0;line-height:normal}
+body.kc-compact-ui .kc-catalog-prompt>button{width:16px;height:20px;min-height:0;padding:0;border:0;background:none;color:var(--ink)}
+body.kc-compact-ui .kc-catalog-prompt+.kc-catalog-prompt{margin-top:0}
+body.kc-compact-ui .kc-compact-footer{order:6;flex:none;border-top:1px solid var(--line);padding:12px 17px 13px;background:var(--paper);z-index:2}
+body.kc-compact-ui .kc-footer-meta{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;font-size:12px;min-height:15px}
+body.kc-compact-ui .kc-footer-meta strong{font-weight:550;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+body.kc-compact-ui .kc-footer-meta>span:last-child{color:var(--muted);font-size:12px;white-space:nowrap}
+body.kc-compact-ui #kcFooterSwatch{width:11px;height:11px;border-radius:3px;display:inline-block;vertical-align:-1px;margin-right:5px}
+body.kc-compact-ui .kc-footer-actions{display:flex;gap:7px}
+body.kc-compact-ui .kc-footer-primary,body.kc-compact-ui .kc-footer-secondary,body.kc-compact-ui .kc-secondary{min-height:35px;border-radius:5px;padding:8px 12px;font-size:12px;font-weight:550;display:flex;align-items:center;justify-content:center;gap:7px;line-height:normal}
+body.kc-compact-ui .kc-footer-primary{background:var(--accent);color:#fff;flex:1;border:0}
+body.kc-compact-ui .kc-footer-primary:hover{filter:brightness(1.07)}
+body.kc-compact-ui .kc-footer-secondary,body.kc-compact-ui .kc-secondary{border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+body.kc-compact-ui .kc-footer-secondary:hover,body.kc-compact-ui .kc-secondary:hover{background:var(--soft)}
+body.kc-compact-ui #app-column[data-workflow=custom] #kcCatalogPage,body.kc-compact-ui #app-column[data-workflow=island] #kcCatalogPage,body.kc-compact-ui #app-column[data-workflow=auto] #kcCatalogPage,body.kc-compact-ui #app-column[data-workflow=custom] #kcCompactFooter,body.kc-compact-ui #app-column[data-workflow=island] #kcCompactFooter,body.kc-compact-ui #app-column[data-workflow=auto] #kcCompactFooter{display:none!important}
+body.kc-compact-ui #viewpane{order:2;position:relative;top:auto;left:auto;right:auto;display:block;flex:0 0 36px;width:100%;height:36px;min-height:36px;margin:0;overflow:hidden;border:0;border-bottom:1px solid var(--line);border-radius:0;background:var(--paper);box-shadow:none;transition:none;transform:none}
+body.kc-compact-ui #viewpane.on{flex:0 0 240px;height:240px;background:var(--soft)}
+body.kc-compact-ui #pane-toggle-btn{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;gap:7px;width:100%;height:36px;min-height:36px;padding:0 17px;border:0;border-radius:0;background:var(--paper);color:var(--muted);font-size:12px;z-index:4;transform:none}
+body.kc-compact-ui #pane-toggle-btn .pane-chevron{width:14px;height:14px;transform:none;stroke:currentColor}
+body.kc-compact-ui #pane-toggle-btn:after{content:'›';font-size:17px;position:absolute;right:17px;top:8px;transform:rotate(90deg)}
+body.kc-compact-ui #viewpane.on #pane-toggle-btn{color:var(--accent);border-bottom:1px solid var(--line)}
+body.kc-compact-ui #viewpane.on #pane-toggle-btn:after{display:none}
+body.kc-compact-ui #kcViewerExpand{position:absolute;top:0;right:12px;z-index:5;display:none;align-items:center;gap:3px;height:36px;min-height:0;padding:0 5px;border:0;border-radius:0;background:none;color:var(--muted);font-size:12px}
+body.kc-compact-ui #viewpane.on #kcViewerExpand{display:flex}
+body.kc-compact-ui .kc-viewer-expand-icon{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.6}
+body.kc-compact-ui #viewpane .kc-expand-minus{display:none}body.kc-compact-ui #viewpane.kc-viewer-expanded .kc-expand-minus{display:block}body.kc-compact-ui #viewpane.kc-viewer-expanded .kc-expand-plus{display:none}
+body.kc-compact-ui #glcanvas{position:absolute;display:none;top:36px;left:0;right:0;bottom:0;width:100%;height:calc(100% - 36px);background:var(--soft)}
+/* Catalog actions live below the viewer in the same row as Saved presets and
+   Filters. Keeping this row outside #viewpane leaves the canvas unobstructed. */
+body.kc-compact-ui .kc-preview-tools{order:0;display:none;flex:0 0 auto;align-items:center;gap:6px;min-width:0;margin:0;padding:0;background:transparent;border:0;position:static;box-sizing:border-box;pointer-events:auto}
+body.kc-compact-ui #app-column.kc-viewer-open .kc-preview-tools{display:flex}
+body.kc-compact-ui #app-column[data-workflow=auto] .kc-preview-tools{display:none!important}
+body.kc-compact-ui .kc-preview-tools>*{pointer-events:auto}
+body.kc-compact-ui .kc-preview-tools button{font-size:12px;padding:5px;min-height:28px}
+body.kc-compact-ui .kc-selection-tools{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:12px}
+body.kc-compact-ui .kc-selection-tools[hidden]{display:none}
+body.kc-compact-ui #viewpane.on #glcanvas{display:block}
+/* The compact preview keeps the cabinet controls in one bottom row. The
+   duplicate 3D/front/fit/zoom toolbar is intentionally removed from this
+   layout so its 30px can become usable canvas height. The native controls stay
+   in the DOM for the full dialog and existing viewer callbacks. */
+body.kc-compact-ui #viewpane .viewtopbar{position:absolute;top:auto;bottom:0;left:0;right:0;height:30px;min-height:30px;padding:0 12px;display:none;background:var(--paper);border-top:1px solid var(--line);border-radius:0;z-index:3;box-shadow:none;gap:0}
+body.kc-compact-ui #viewpane.on .viewtopbar{display:none!important}
+body.kc-compact-ui .viewctl{display:flex;align-items:center;width:100%;gap:5px;margin:0;padding:0;border:0;background:none;box-shadow:none;flex-wrap:nowrap}
+body.kc-compact-ui .viewctl>button{display:flex;align-items:center;justify-content:center;width:auto;height:22px;min-width:0;min-height:0;padding:2px 6px;border:0;border-radius:3px;background:none;color:var(--muted);font-size:12px}
+body.kc-compact-ui .viewctl>button.active{background:var(--soft);color:var(--accent)}
+body.kc-compact-ui .viewctl .kc-ic{width:12px;height:12px}
+body.kc-compact-ui .kc-view-controls-hint{margin-left:auto;font-size:12px;color:var(--muted);white-space:nowrap}
+body.kc-compact-ui #viewdims,body.kc-compact-ui .viewhint,body.kc-compact-ui .viewctl-group,body.kc-compact-ui .viewctl-check{display:none}
+body.kc-compact-ui #viewpane.on .viewhint.kc-preview-error{display:block;z-index:4}
+body.kc-compact-ui #app-column[data-workflow=auto] #viewpane{display:none!important}
+body.kc-compact-ui #viewpane.on.kc-viewer-expanded{flex:1;min-height:100px;height:auto}
+body.kc-compact-ui:not(.kc-viewer-side) #app-column.kc-viewer-expanded>.kc-content,body.kc-compact-ui:not(.kc-viewer-side) #app-column.kc-viewer-expanded>#advanced,body.kc-compact-ui:not(.kc-viewer-side) #app-column.kc-viewer-expanded>#islandBuilder{display:none!important}
+/* With enough dialog width, preserve the settings palette and grow the 3D
+   viewer beside it. Ruby expands the native HtmlDialog by the viewer width. */
+body.kc-compact-ui.kc-viewer-side #app-column{flex:none;width:var(--kc-settings-w,380px);border-right:1px solid var(--line)}
+body.kc-compact-ui.kc-viewer-side #viewpane{position:fixed!important;top:0;right:0;bottom:0;left:var(--kc-settings-w,380px);z-index:10;display:block;flex:none!important;width:auto!important;height:auto!important;min-height:0;margin:0;overflow:hidden;border:0;border-left:1px solid var(--line);background:var(--soft);box-shadow:none}
+body.kc-compact-ui.kc-viewer-side #viewpane.on{flex:none!important;width:auto!important;height:auto!important;align-self:stretch}
+/* When a host or screen cannot provide enough width, the existing expanded
+   vertical viewer remains the graceful fallback. */
+body.kc-compact-ui #app-column.kc-subpage-open>#kcCatalogPage,body.kc-compact-ui #app-column.kc-subpage-open>#advanced,body.kc-compact-ui #app-column.kc-subpage-open>#islandBuilder,body.kc-compact-ui #app-column.kc-subpage-open>#autoBuilder,body.kc-compact-ui #app-column.kc-subpage-open>#kcCompactFooter,body.kc-compact-ui #app-column.kc-subpage-open>#kcCustomFooter,body.kc-compact-ui #app-column.kc-subpage-open>#kcIslandFooter,body.kc-compact-ui #app-column.kc-subpage-open>#kcPlanFooter{display:none!important}
+
+body.kc-compact-ui #kcSubpage{order:4;padding:0}body.kc-compact-ui #kcSubpageFooter{order:30}
+body.kc-compact-ui .kc-subhead{display:flex;align-items:center;gap:8px;margin-bottom:18px}
+body.kc-compact-ui .kc-subhead h2{font-size:15px;font-weight:650;margin:0;letter-spacing:-.25px}
+body.kc-compact-ui .kc-backbtn{width:25px;height:28px;min-height:0;display:flex;align-items:center;justify-content:center;padding:0;border:1px solid var(--line);border-radius:5px;background:none}
+body.kc-compact-ui .kc-field,body.kc-compact-ui #kcSubpage .fs-field,body.kc-compact-ui #kcSubpage .adv-grid>label:not(.chk){display:flex;flex-direction:column;align-items:stretch;gap:6px;font-size:12px;font-weight:400;line-height:normal;color:var(--muted);min-width:0;margin:0;padding:0;border:0;background:none}
+body.kc-compact-ui .kc-field input:not([type=range]),body.kc-compact-ui .kc-field select,body.kc-compact-ui .kc-field textarea,body.kc-compact-ui #kcSubpage .fs-field input:not([type=range]),body.kc-compact-ui #kcSubpage .fs-field select,body.kc-compact-ui #kcSubpage .adv-grid input:not([type=checkbox]),body.kc-compact-ui #kcSubpage .adv-grid select{width:100%;max-width:none;border:1px solid var(--line);background:var(--field);border-radius:5px;padding:8px;color:var(--ink);height:34px;min-height:34px;font-size:12px;font-weight:400;min-width:0;margin:0;box-shadow:none}
+body.kc-compact-ui .kc-field textarea{height:90px;resize:vertical}body.kc-compact-ui .kc-field select{padding-right:3px}
+body.kc-compact-ui .kc-form-grid,body.kc-compact-ui #kcSubpage .adv-grid,body.kc-compact-ui #kcSubpage .fs-row2,body.kc-compact-ui #kcSubpage .fs-row3{display:flex;flex-wrap:wrap;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px;margin:0}
+body.kc-compact-ui .kc-form-grid>*,body.kc-compact-ui #kcSubpage .adv-grid>*,body.kc-compact-ui #kcSubpage .fs-row2>*,body.kc-compact-ui #kcSubpage .fs-row3>*{flex:1 1 calc(50% - 5px)}
+body.kc-compact-ui .number-unit{position:relative;display:block}
+body.kc-compact-ui .number-unit input{padding-right:29px!important;font-variant-numeric:tabular-nums}
+body.kc-compact-ui .number-unit>span{position:absolute;right:9px;top:11px;color:var(--muted);font-size:12px;pointer-events:none}
+body.kc-compact-ui input[type=number]{appearance:textfield;-moz-appearance:textfield}body.kc-compact-ui input::-webkit-inner-spin-button{appearance:none}
+body.kc-compact-ui .kc-divider{height:1px;background:var(--line);margin:17px 0}
+body.kc-compact-ui .kc-helper{font-size:12px;line-height:1.6;color:var(--muted);margin:9px 0 0}
+body.kc-compact-ui .kc-fieldrow{display:flex;align-items:center;gap:12px;justify-content:space-between;margin-bottom:13px;font-size:12px}
+body.kc-compact-ui .kc-fieldrow b{font-size:12px;font-weight:500}
+body.kc-compact-ui .kc-toggle-row{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;padding:11px 0}
+body.kc-compact-ui .kc-toggle-row small{display:block;font-size:12px;color:var(--muted);margin-top:4px;line-height:1.5}
+body.kc-compact-ui .kc-toggle-row input{width:28px;height:16px;accent-color:var(--accent);flex:none}
+body.kc-compact-ui .kc-pill{font-size:12px;color:#547147;background:#edf2e8;border-radius:4px;padding:4px 6px}
+body.kc-compact-ui .kc-subheading{font-size:12px;font-weight:600;margin:17px 0 11px}.kc-muted{color:var(--muted)}
+body.kc-compact-ui #kcSubpage #finishbar,body.kc-compact-ui #kcSubpage #notesbar,body.kc-compact-ui #kcSubpage #dimfilters{display:block;position:static;flex:none;width:100%;max-width:none;margin:0;padding:0;border:0;border-radius:0;box-shadow:none;background:none;overflow:visible}
+body.kc-compact-ui #kcSubpage #constructionRealismDetails,body.kc-compact-ui #kcSubpage #savePresetDetails{border:0;padding:0;margin:0;background:none}
+body.kc-compact-ui #kcSubpage #constructionRealismDetails>summary,body.kc-compact-ui #kcSubpage #savePresetDetails>summary{display:none}
+body.kc-compact-ui .kc-notes-page>.kc-field{margin-bottom:13px}
+body.kc-compact-ui .kc-notes-page .kc-footer-actions{margin-top:18px}
+body.kc-compact-ui #kcSubpage .fs-btn{border:1px solid var(--line);background:var(--paper);border-radius:5px;min-height:35px;padding:8px 10px;font-size:12px;color:var(--ink)}
+body.kc-compact-ui #kcSubpage .fs-primary{background:var(--accent);color:#fff;border-color:var(--accent)}
+body.kc-compact-ui #kcSubpage #fsQuick{display:flex;flex-wrap:wrap;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:25px 8px;margin:13px 0 32px;padding:0;border:0}
+body.kc-compact-ui #kcSubpage #fsQuick .quick-color{flex:1 1 calc(25% - 6px)}
+body.kc-compact-ui #kcSubpage #fsQuick .quick-color{height:43px;width:100%;min-width:0;border:1px solid #26302019;border-radius:5px;position:relative;margin:0;outline:0}
+body.kc-compact-ui #kcSubpage #fsQuick .quick-color:after{content:attr(title);position:absolute;top:49px;left:0;right:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px;font-weight:400;text-align:left;color:var(--muted)}
+body.kc-compact-ui #kcSubpage #fsQuick .quick-color[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:2px}
+body.kc-compact-ui #kcSubpage #finishName{font-size:12px;font-weight:400;color:var(--muted)}
+body.kc-compact-ui #kcSubpage #finishPick{position:static;width:48px;height:28px;opacity:1;pointer-events:auto;border:1px solid var(--line);border-radius:4px;background:var(--field);padding:1px;cursor:pointer}
+body.kc-compact-ui #kcSubpage .kc-file-label{width:100%;display:flex;align-items:center;justify-content:center;gap:7px;margin-bottom:0}
+body.kc-compact-ui .kc-disclosure{border:0;border-bottom:1px solid var(--line);padding:0;margin:0;background:none}
+body.kc-compact-ui .kc-disclosure>summary{list-style:none;display:flex;align-items:center;gap:8px;padding:14px 0;font-size:12px;cursor:pointer;min-height:47px;color:var(--ink)}
+body.kc-compact-ui .kc-disclosure>summary::-webkit-details-marker{display:none}
+body.kc-compact-ui .kc-disclosure>summary:before{display:none}
+@supports (aspect-ratio:1 / 1){body.kc-compact-ui .thumb{min-height:0}}
+body.kc-compact-ui .kc-disclosure>summary:after{content:'›';font-size:17px;color:var(--muted);line-height:12px;margin-left:auto;position:static;transform:none}
+body.kc-compact-ui .kc-disclosure[open]>summary:after{transform:rotate(90deg)}
+body.kc-compact-ui .kc-disclosure>summary>span:first-child{font-weight:550;flex:1}
+body.kc-compact-ui .kc-disclosure>summary small{font-size:12px;color:var(--muted)}
+body.kc-compact-ui .kc-disclosure-body{padding:0 0 15px}
+body.kc-compact-ui #kcSubpage .kc-disclosure .fs-row2,body.kc-compact-ui #kcSubpage .kc-disclosure .fs-row3{margin-bottom:12px}
+body.kc-compact-ui #kcSubpage .fs-fl{font-size:12px;font-weight:400;color:var(--muted)}
+body.kc-compact-ui .kc-opening-field{margin-top:17px}.kc-range{display:flex;align-items:center;gap:12px}.kc-range input{flex:1;min-width:0;accent-color:var(--accent)}.kc-range #openAmtVal{font-size:12px;min-width:35px;text-align:right}
+body.kc-compact-ui .kc-finish-selection{border-top:1px solid var(--line);margin-top:17px;padding-top:12px}
+body.kc-compact-ui .kc-finish-selection .kc-footer-actions{flex-wrap:wrap}body.kc-compact-ui .finish-apply-summary{font-size:12px;color:var(--muted);line-height:1.6;margin:0 0 10px}
+body.kc-compact-ui #kcSubpage .dimgroup{display:block;min-width:0;width:100%;margin:0 0 17px}
+body.kc-compact-ui #kcSubpage .dimlabel{font-size:12px;font-weight:400;color:var(--muted);margin-bottom:6px}
+body.kc-compact-ui #kcSubpage .chips{display:flex;flex-wrap:wrap;gap:5px;max-height:none;overflow:visible}
+body.kc-compact-ui #kcSubpage .chips button{border:1px solid var(--line);border-radius:5px;background:var(--field);color:var(--ink);padding:7px 9px;font-size:12px}
+body.kc-compact-ui #kcSubpage .chips button.active{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+body.kc-compact-ui .kc-view-all{width:100%;margin-top:10px}
+body.kc-compact-ui .kc-compact-menu{position:absolute;right:12px;top:75px;width:211px;background:var(--paper);border:1px solid var(--line);box-shadow:0 7px 22px #10200d20;border-radius:7px;padding:5px;z-index:50}
+body.kc-compact-ui .kc-compact-menu button{display:block;width:100%;text-align:left;padding:9px;border:0;border-radius:4px;background:none;font-size:12px}
+body.kc-compact-ui .kc-compact-menu button:hover{background:var(--soft)}
+body.kc-compact-ui #toast{position:absolute;left:12px;right:12px;bottom:102px;top:auto;max-width:none;width:auto;background:#33482e;color:#fff;padding:12px;border-radius:7px;box-shadow:0 3px 15px #10200d25;z-index:60;font-size:12px;line-height:1.5}
+:root[data-theme=dark] body.kc-compact-ui .kc-footer-primary{background:var(--accent);color:var(--kc-on-accent)}
+:root[data-theme=dark] body.kc-compact-ui #categories button.active{background:var(--accent-soft);color:var(--accent)}
+:root[data-theme=dark] body.kc-compact-ui .kc-selected-dot{color:#282d26}
+:root[data-theme=dark] body.kc-compact-ui .thumb img{mix-blend-mode:normal}
+body.kc-compact-ui .workflow-feedback{position:absolute;top:auto;bottom:102px;left:12px;right:12px;width:auto;max-width:none;margin:0;padding:12px;border:0;border-radius:7px;background:#33482e;color:#fff;box-shadow:0 3px 15px #10200d25;z-index:60;gap:7px}
+body.kc-compact-ui .workflow-feedback-title{font-size:12px;font-weight:550;line-height:1.5}
+body.kc-compact-ui .workflow-feedback-detail{font-size:12px;color:inherit;line-height:1.5;margin:3px 0 0}
+body.kc-compact-ui .workflow-feedback .builder-utility{min-height:0;padding:3px 5px;font-size:12px;color:inherit;border:1px solid #ffffff55;background:none}
+/* Explicitly reset the original side-rail orientation. */
+body.kc-compact-ui .workflow-tabs .workflow-tab{flex-direction:row}
+body.kc-compact-ui #pane-toggle-btn{justify-content:flex-start;color:var(--accent)}
+body.kc-compact-ui #pane-toggle-btn .preview-strip-label{display:block;writing-mode:horizontal-tb;transform:none;letter-spacing:normal;text-transform:none;font-size:12px;font-weight:550;margin:0}
+body.kc-compact-ui #pane-toggle-btn:after{display:none}
+body.kc-compact-ui #kcViewerToggleHint{margin-left:auto;font-size:12px;font-weight:400;color:var(--muted)}
+body.kc-compact-ui #viewpane.on #kcViewerToggleHint{margin-right:66px}
+body.kc-compact-ui #categories button:before{display:none}
+body.kc-compact-ui #kcSubpage #fsQuick:not(.kc-all-finishes) .quick-color:nth-child(n+5){display:none}
+body.kc-compact-ui .kc-smallbtn{display:inline-flex;align-items:center;gap:4px;border:0;background:none;padding:4px 0;color:var(--accent);font-size:12px;min-height:0}
+body.kc-compact-ui .kc-smallbtn:hover{text-decoration:underline}
+body.kc-compact-ui .kc-more-finishes{margin:-5px 0 14px}
+body.kc-compact-ui .kc-hardware-link{margin:12px 0}
+body.kc-compact-ui #kcHardwareDetails{margin:0;padding:0;border:0;background:none}
+body.kc-compact-ui #kcHardwareDetails>summary{display:none}
+body.kc-compact-ui #kcHardwareDetails>.fs-row3,body.kc-compact-ui #kcHardwareDetails>.fs-row2{margin-bottom:12px}
+body.kc-compact-ui .kc-filter-page>.kc-disclosure{margin-top:12px}
+body.kc-compact-ui #toast{transform:none}
+
+body.kc-compact-ui .kc-field-error{font-size:12px;color:#ad4c2d;line-height:1.5;margin:8px 0}
+:root[data-theme=dark] body.kc-compact-ui .kc-field-error{color:#e8a17c}
+
+/* Forest Workshop: shared brand across catalog, builders and plan. */
+body.kc-compact-ui{--brand:var(--kc-accent);--brand-hover:#234d3a;--brand-press:#193b2b;--brand-tint:var(--kc-accent-soft);--brand-ring:rgba(40,98,71,.35);--base:var(--kc-accent);--link:var(--kc-accent);--on-accent:var(--kc-on-accent)}
+body.kc-compact-ui .workflow-tabs-wrap{background:var(--paper);border-bottom:1px solid var(--line)}
+body.kc-compact-ui .workflow-tabs-wrap .kc-iconbtn{color:var(--ink)}
+body.kc-compact-ui .workflow-tabs-wrap .kc-iconbtn:hover{background:var(--soft);color:var(--ink)}
+body.kc-compact-ui .workflow-tabs-wrap .kc-iconbtn:focus-visible{outline-color:var(--accent)}
+body.kc-compact-ui .kc-footer-primary,body.kc-compact-ui #kcSubpage .fs-primary{color:var(--kc-on-accent)}
+:root[data-theme=dark] body.kc-compact-ui{--brand-hover:#b6e2c9;--brand-press:#83c79f;--brand-ring:rgba(157,213,182,.4)}
+
+/* Interior choices are switches; dependent controls stay in the same page. */
+body.kc-compact-ui #kcGenerateInteriors,
+body.kc-compact-ui #kcDefaultInteriors,
+body.kc-compact-ui #kcDefaultAppliances{-webkit-appearance:none;appearance:none;position:relative;width:32px;height:19px;min-width:32px;border:1px solid var(--muted);border-radius:12px;background:var(--soft);cursor:pointer;margin:0;flex:none}
+body.kc-compact-ui #kcGenerateInteriors:before,
+body.kc-compact-ui #kcDefaultInteriors:before,
+body.kc-compact-ui #kcDefaultAppliances:before{content:"";position:absolute;left:2px;top:2px;width:13px;height:13px;border-radius:50%;background:var(--muted)}
+body.kc-compact-ui #kcGenerateInteriors:checked,
+body.kc-compact-ui #kcDefaultInteriors:checked,
+body.kc-compact-ui #kcDefaultAppliances:checked{background:var(--accent);border-color:var(--accent)}
+body.kc-compact-ui #kcGenerateInteriors:checked:before,
+body.kc-compact-ui #kcDefaultInteriors:checked:before,
+body.kc-compact-ui #kcDefaultAppliances:checked:before{transform:translateX(13px);background:var(--kc-on-accent)}
+body.kc-compact-ui .kc-interiors-page>.kc-helper{margin:12px 0 18px;line-height:1.6}
+body.kc-compact-ui #kcDefaultsStatus:empty{display:none}
+
+/* Match the adjacent preview buttons, including the native select reset. */
+body.kc-compact-ui .kc-preview-style{display:flex;align-items:center;gap:6px;min-width:0;font-size:12px;color:var(--muted)}
+body.kc-compact-ui .kc-preview-style select{-webkit-appearance:none;appearance:none;width:150px;max-width:100%;min-width:0;height:28px;min-height:28px;margin:0;padding:5px 24px 5px 8px;border:1px solid var(--line);border-radius:5px;background-color:var(--paper);color:var(--ink);font-size:12px;font-weight:550;line-height:normal;box-shadow:none;cursor:pointer;text-overflow:ellipsis;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:right 10px center,right 6px center;background-size:4px 4px;background-repeat:no-repeat}
+body.kc-compact-ui .kc-preview-style select:hover{background-color:var(--soft)}
+body.kc-compact-ui .kc-preview-style select:focus{outline:2px solid var(--accent);outline-offset:2px}
+.kc-preview-style[hidden]{display:none}
+@media(max-width:360px){body.kc-compact-ui .kc-preview-style select{width:114px}}
+
+/* Readability shared by catalog, settings, custom, island and plan workflows. */
+body.kc-compact-ui input:not([type="checkbox"]):not([type="range"]):not([type="color"]),
+body.kc-compact-ui select,
+body.kc-compact-ui textarea { font-size:14px; }
+body.kc-compact-ui .kc-field input, body.kc-compact-ui .kc-field select,
+body.kc-compact-ui #kcSubpage .fs-field input,
+body.kc-compact-ui #kcSubpage .fs-field select,
+body.kc-compact-ui #kcSubpage .adv-grid input:not([type=checkbox]),
+body.kc-compact-ui #kcSubpage .adv-grid select { font-size:14px; min-height:36px; }
+body.kc-compact-ui .kc-helper, body.kc-compact-ui .kc-field { line-height:1.5; }
+body.kc-compact-ui .meta .name, body.kc-compact-ui .meta .dims { white-space:normal; overflow-wrap:break-word; line-height:1.35; }
+body.kc-compact-ui .kc-preview-style { flex-wrap:wrap; }
+body.kc-compact-ui .kc-preview-style select { font-size:12px; height:32px; min-height:32px; }
+body.kc-compact-ui .kc-footer-meta { height:auto; flex-wrap:wrap; line-height:1.4; }

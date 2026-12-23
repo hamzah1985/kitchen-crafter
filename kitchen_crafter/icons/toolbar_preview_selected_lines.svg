@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">Kitchen Crafter viewport preview</title>
+  <desc id="desc">An origin-safe cabinet preview above a selected room line.</desc>
+
+  <!-- Transparent command glyph. The charcoal cabinet and shared gold accent
+       match the launcher mark while the cabinet silhouette keeps this action
+       distinct from the panel command at toolbar size. -->
+  <g fill="none" stroke="#2b333d" stroke-linecap="round" stroke-linejoin="round" stroke-width="17">
+    <path d="M47 76 L151 51 L209 78 L105 104 Z"/>
+    <path d="M47 76 L47 181 L105 210 L105 104"/>
+    <path d="M105 104 L209 78 L209 173 L105 210"/>
+    <path d="M151 51 L151 163"/>
+    <path d="M47 128 L105 158 L209 131"/>
+  </g>
+
+  <!-- Gold room/selection line sits below the preview instead of crossing the
+       cabinet, which keeps the silhouette legible in a 24 px toolbar slot. -->
+  <g fill="none" stroke="#bda25a" stroke-linecap="round" stroke-linejoin="round" stroke-width="17">
+    <path d="M29 226 L227 226"/>
+    <path d="M29 226 L45 213"/>
+    <path d="M29 226 L45 239"/>
+    <path d="M227 226 L211 213"/>
+    <path d="M227 226 L211 239"/>
+  </g>
+</svg>

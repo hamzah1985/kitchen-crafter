@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="export_style.css?v=1.0.3-b330">
+  <link rel="stylesheet" href="export_ux.css?v=1.0.3-b330">
+  <title>Export 2D Documentation</title>
+</head>
+<body>
+  <aside class="export-sidebar">
+    <div class="export-heading">
+      <img src="../icons/logo.svg" width="30" height="30" alt="">
+      <div><h1>2D documentation</h1><p>Professional drawing-set workspace</p></div>
+    </div>
+
+    <section>
+      <h2>Drawing set</h2>
+      <label class="template-label">Template
+        <select id="template">
+          <option value="installer">Installer set</option>
+          <option value="client">Client presentation</option>
+          <option value="manufacturing">Manufacturing set</option>
+          <option value="custom">Custom</option>
+        </select>
+      </label>
+      <label class="template-label issue-status-label">Issue status
+        <select id="issueStatus"><option selected>Draft</option><option>Client Review</option><option>Approved</option><option>For Construction</option><option>As Built</option></select>
+      </label>
+    </section>
+
+    <section>
+      <h2>Scope</h2>
+      <label class="choice"><input type="radio" name="scope" value="selected" id="scopeSelected"> <span id="selectedLabel">Selected cabinets</span></label>
+      <label class="choice"><input type="radio" name="scope" value="all" id="scopeAll" checked> <span id="allLabel">Entire model</span></label>
+    </section>
+
+    <section>
+      <h2>Sheet</h2>
+      <div class="field-grid">
+        <label>Paper<select id="paper"><option>A4</option><option>A3</option><option>A2</option><option>A1</option><option>Letter</option></select></label>
+        <label>Orientation<select id="orientation"><option value="landscape">Landscape</option><option value="portrait">Portrait</option></select></label>
+        <label>Drawing scale<select id="scale"><option value="fit">Fit to sheet</option><option value="5">1:5</option><option value="10">1:10</option><option value="20">1:20</option><option value="25">1:25</option><option value="50">1:50</option><option value="100">1:100</option></select></label>
+        <label>Units<select id="units"><option value="model">Model units</option><option value="mm">Millimetres</option><option value="cm">Centimetres</option><option value="in">Inches</option></select></label>
+      </div>
+    </section>
+
+    <details>
+      <summary>Sheets in this set <span id="pagesCount" class="drawer-count"></span></summary>
+      <div class="check-grid">
+        <label><input type="checkbox" id="includeCover" checked> Cover / index</label>
+        <label><input type="checkbox" id="includeImages" checked> Design overview</label>
+        <label><input type="checkbox" id="includePlan" checked> Kitchen plan</label>
+        <label><input type="checkbox" id="includeElevations" checked> Wall elevations</label>
+        <label><input type="checkbox" id="includeSections" checked> Sections</label>
+        <label><input type="checkbox" id="includeDetails" checked> Cabinet details</label>
+        <label><input type="checkbox" id="includeCountertops" checked> Countertops</label>
+        <label><input type="checkbox" id="includeServices" checked> Services plan</label>
+        <label><input type="checkbox" id="includeInstallation" checked> Installation set-out</label>
+        <label><input type="checkbox" id="includeExploded"> Assembly views</label>
+        <label><input type="checkbox" id="includeFronts"> Door/front schedule</label>
+        <label><input type="checkbox" id="includeFinishes" checked> Finish schedule</label>
+        <label><input type="checkbox" id="includeCutlist"> Panel cut list</label>
+        <label><input type="checkbox" id="includeHardware"> Hardware schedule</label>
+        <label><input type="checkbox" id="includeNotes" checked> Notes</label>
+        <label><input type="checkbox" id="includeHistory"> Export history</label>
+      </div>
+    </details>
+
+    <details>
+      <summary>Drawing appearance</summary>
+      <div class="segmented" role="group" aria-label="Drawing appearance">
+        <label><input type="radio" name="drawingStyle" value="technical" checked><span>Technical</span></label>
+        <label><input type="radio" name="drawingStyle" value="presentation"><span>Presentation</span></label>
+      </div>
+      <div class="minor-options">
+        <label class="choice"><input type="checkbox" id="showContext" checked> Room and named model context</label>
+        <label class="choice"><input type="checkbox" id="showHatches" checked> Material hatching and fills</label>
+        <label class="choice"><input type="checkbox" id="showInstallDims" checked> Installation dimensions</label>
+        <label class="choice"><input type="checkbox" id="showSwings" checked> Door-swing symbols</label>
+        <label class="choice"><input type="checkbox" id="showNoteMarkers" checked> Note markers on drawings</label>
+        <label class="choice"><input type="checkbox" id="showShelves" checked> Hidden shelves</label>
+      </div>
+    </details>
+
+    <details>
+      <summary>Kitchen images</summary>
+      <div class="project-fields">
+        <label>Image source<select id="imageSource"><option value="automatic">Automatic four views</option><option value="current">Current SketchUp view</option><option value="scenes">SketchUp scenes</option></select></label>
+        <label>Camera behavior<select id="cameraBehavior"><option value="auto_perspective" selected>Automatic perspective</option><option value="auto_orthographic">Automatic orthographic</option><option value="preserve">Preserve manual camera</option></select></label>
+        <label>Rendering style<select id="imageStyle"><option value="current">Current model style</option><option value="textured" selected>Textured presentation</option><option value="shaded">Shaded</option><option value="monochrome">Monochrome</option></select></label>
+        <label>Background<select id="imageBackground"><option value="white" selected>White</option><option value="model">Model background</option><option value="brand">Brand colour</option></select></label>
+        <label>Resolution<select id="imageResolution"><option value="auto">Automatic from print DPI</option><option value="1200">Standard (1200 px)</option><option value="1800" selected>High (1800 px)</option><option value="2400">Print (2400 px)</option><option value="3600">Large print (3600 px)</option><option value="4800">Maximum (4800 px)</option></select></label>
+        <label>Image format<select id="imageFormat"><option value="jpeg" selected>JPEG</option><option value="png">Lossless PNG</option></select></label>
+        <label>JPEG quality<select id="imageQuality"><option value="0.88">Compact</option><option value="0.94" selected>High</option><option value="1.0">Maximum</option></select></label>
+        <label>Print DPI<select id="printDpi"><option value="150">150 dpi</option><option value="300" selected>300 dpi</option><option value="600">600 dpi</option></select></label>
+        <label class="wide" id="imageScenesLabel" hidden>Scene names<input id="imageScenes" type="text" placeholder="Leave empty for all scenes; or Client view, Island view"></label>
+        <label class="choice wide"><input type="checkbox" id="imageRefs" checked> Include cabinet-reference key</label>
+        <label class="choice wide"><input type="checkbox" id="imageClean" checked> Clean presentation images without guides or selections</label>
+        <label class="choice wide"><input type="checkbox" id="imageShadows" checked> Use shadows in presentation images</label>
+      </div>
+      <p class="helper">Automatic views frame only the exported kitchen cabinets. Scene mode respects saved scene visibility.</p>
+    </details>
+
+    <details>
+      <summary>Drawing standards</summary>
+      <div class="project-fields">
+        <label>Dimension standard<select id="dimensionStandard"><option value="architectural">Architectural</option><option value="installation" selected>Installation</option><option value="manufacturing">Manufacturing</option><option value="imperial">Imperial / US</option></select></label>
+        <label>Datum / start point<select id="datum"><option value="left">Left end of run</option><option value="right">Right end of run</option><option value="center">Run centre</option></select></label>
+        <label>Tolerance<input id="tolerance" type="text" value="±2 mm"></label>
+        <label>Worktop edge<input id="worktopEdge" type="text" placeholder="20 mm eased edge"></label>
+        <label>Slab direction<input id="slabDirection" type="text" placeholder="Grain along main run"></label>
+        <label>Splashback<input id="splashback" type="text" placeholder="100 mm upstand"></label>
+        <label class="wide">Project / product QR link<input id="projectUrl" type="text" placeholder="https://example.com/project"></label>
+        <label class="wide">General drawing note<input id="generalNote" type="text" placeholder="Verify all dimensions on site before manufacture."></label>
+        <label class="wide">Cabinet / wall overrides<textarea id="drawingOverrides" rows="3" placeholder="C003=Raise socket 50 mm; Wall A=Allow 20 mm scribe"></textarea></label>
+        <label>Sheet border<select id="borderStyle"><option value="standard">Standard</option><option value="minimal">Minimal</option><option value="boxed">Boxed</option></select></label>
+        <label>Base font size<input id="baseFontSize" type="number" min="7" max="14" step="0.5" value="9"></label>
+        <label>Drawing font<select id="fontFamily"><option value="Helvetica,Arial,sans-serif" selected>Helvetica / Arial</option><option value="system-ui,'Noto Sans','Noto Sans Thai',Arial,sans-serif">Unicode system / Noto</option><option value="Arial,'Noto Sans',sans-serif">Arial / Noto Sans (legacy)</option><option value="system-ui,sans-serif">System UI</option></select></label>
+      </div>
+    </details>
+
+    <details>
+      <summary>Project and revisions</summary>
+      <div class="project-fields">
+        <label>Project<input id="project" type="text"></label>
+        <label>Client<input id="client" type="text"></label>
+        <label>Address<input id="address" type="text"></label>
+        <label>Designer<input id="designer" type="text"></label>
+        <label>Checked by<input id="checkedBy" type="text"></label>
+        <label>Approved by<input id="approvedBy" type="text"></label>
+        <label>Revision<input id="revision" type="text" value="A"></label>
+        <label>Drawing number<input id="drawingNumber" type="text" value="KC-01"></label>
+        <label class="wide">Issue description<input id="revisionDescription" type="text" placeholder="Issued for review"></label>
+        <label class="wide">Revision cabinet refs<input id="revisionRefs" type="text" placeholder="C003, C007 (draw revision clouds)"></label>
+        <label class="wide">Revision history<textarea id="revisionHistory" rows="3" placeholder="A | 2026-07-11 | Issued for review | BD"></textarea></label>
+        <label class="wide">Wall names<input id="wallNames" type="text" placeholder="A=Sink wall; B=Oven wall"></label>
+      </div>
+    </details>
+
+    <details>
+      <summary>Company branding</summary>
+      <div class="project-fields">
+        <label>Company<input id="brandName" type="text" value="Kitchen Crafter"></label>
+        <label>Logo / mark<input id="brandMark" type="text" value="KC" maxlength="8"></label>
+        <label class="wide">Logo image (SVG, PNG or JPEG)<span class="file-picker"><input id="brandLogo" type="text" readonly placeholder="Optional company logo…"><button id="chooseLogoBtn" type="button">Choose…</button><button id="clearLogoBtn" type="button">Clear</button></span></label>
+        <label class="wide">Contact details<input id="brandContact" type="text" placeholder="email · phone · website"></label>
+        <label>Accent colour<input id="brandColor" type="color" value="#0e7490"></label>
+      </div>
+    </details>
+
+    <details>
+      <summary>Profiles and project settings</summary>
+      <div class="profile-row"><select id="profileSelect" aria-label="Saved export profile"><option value="">Saved profiles…</option></select><button id="saveProfileBtn" type="button">Save profile</button><button id="deleteProfileBtn" type="button">Delete</button></div>
+      <div class="profile-row"><button id="loadProjectBtn" type="button">Load project settings</button><button id="saveProjectBtn" type="button">Save project settings</button></div>
+      <div class="profile-row"><button id="revisionBaselineBtn" type="button">Set revision baseline</button></div>
+      <p class="helper">Profiles stay on this computer. Project settings, export history and revision baselines stay in the SketchUp model.</p>
+    </details>
+
+    <div id="warningBox" class="warning-box" hidden></div>
+    <div class="sticky-actions">
+      <button id="previewBtn" class="primary" type="button" disabled>Update preview</button>
+      <div class="export-actions">
+        <button id="pdfBtn" class="primary-export" type="button" disabled>Export PDF…</button>
+        <button id="printBtn" type="button" disabled>Print…</button>
+      </div>
+      <details class="more-formats">
+        <summary>Other formats</summary>
+        <div class="export-actions">
+          <button id="svgBtn" type="button" disabled>Save SVG…</button>
+          <button id="dxfBtn" type="button" disabled>Save DXF…</button>
+          <button id="bundleBtn" type="button" disabled>Export bundle…</button>
+          <button id="batchBtn" type="button" disabled>Batch export sets…</button>
+        </div>
+      </details>
+      <div id="status" class="status" role="status" aria-live="polite">Loading cabinets…</div>
+    </div>
+  </aside>
+
+  <main class="preview-area">
+    <iframe id="previewFrame" title="2D documentation preview" hidden></iframe>
+    <div id="previewEmpty" class="preview-empty">Choose options, then update the preview.</div>
+  </main>
+
+  <script src="export_app.js?v=1.0.3-b330"></script>
+</body>
+</html>
