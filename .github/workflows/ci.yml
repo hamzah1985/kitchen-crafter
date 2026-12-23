@@ -1,0 +1,26 @@
+name: CI
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.2"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "22"
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Ruby regression tests
+        run: ruby -Itest -e 'files = Dir["test/**/*_test.rb"] + Dir["kitchen_crafter/test/**/*_test.rb"]; files.sort.each { |file| require_relative file }'
+      - name: Dialog and browser tests
+        run: |
+          for check in test/*_test.js; do
+            echo "$check"
+            node "$check"
+          done
